@@ -1,19 +1,21 @@
 <?php
 
 use Carbon\Carbon;
+use App\Models\Fee;
 use App\Models\Loan;
 use App\Models\Asset;
+
 use App\Models\Group;
 
 use App\Models\Branch;
-
 use App\Models\Lender;
-use App\Models\Member;
 
+use App\Models\Member;
 use App\Models\Company;
 use App\Models\Tenants;
-use App\Utilities\Util;
 
+use App\Utilities\Util;
+use App\Models\FeeRange;
 use App\Models\Supplier;
 use App\Models\GroupLoan;
 use App\Utility\Currency;
@@ -21,12 +23,12 @@ use App\Models\Investment;
 use App\Models\MemberLoan;
 use App\Models\Permission;
 use App\Models\SavingWeek;
+
 use App\Models\SavingYear;
 use App\Models\StaffMember;
 
 use Illuminate\Support\Str;
 use App\Models\JournalEntry;
-
 use App\Models\ShareAccount;
 use App\Models\AnalyticsPage;
 use App\Models\MemberAccount;
@@ -1691,4 +1693,53 @@ if (!function_exists('cleanFeeName')) {
         // Tidy up spacing and capitalization
         return (trim($name));
     }
+}
+
+/**
+ * Total Periodic fees
+ *
+ * @param array $feeIds
+ * @param [type] $principalAmount
+ * @return void
+ */
+function calculateTotalPeriodicFees(array $feeIds, $principalAmount)
+{
+    $total = 0;
+
+
+    if (!empty($feeIds)) {
+        foreach ($feeIds as $feeId) {
+            $fee = Fee::find($feeId);
+            if (!$fee) {
+                continue; 
+            }
+
+            $amount = 0;
+
+            switch ($fee->rate_type) {
+                case 'fixed':
+                    $amount = $fee->amount;
+                    break;
+
+                case 'percent':
+                    $amount = $fee->rate_value * $principalAmount;
+                    break;
+
+                case 'range':
+                    $feeRanges = FeeRange::where('fee_id', $fee->id)->get();
+                    foreach ($feeRanges as $range) {
+                       
+                        if ($principalAmount >= $range->max_amount) {
+                            $amount = $range->amount;
+                            break;
+                        }
+                    }
+                    break;
+            }
+
+            $total += $amount;
+        }
+    }
+
+    return $total;
 }

@@ -117,7 +117,9 @@
                                                         <label for="disbursementDate">Disbursement Date</label>
                                                         <div class="input-group">
                                                             <input type="text" class="form-control datepicker"
-                                                                id="disbursement_date" value="{{ \Carbon\Carbon::parse($loan->maturity_date)->format('m/d/Y') }}" name="disbursement_date"
+                                                                id="disbursement_date"
+                                                                value="{{ \Carbon\Carbon::parse($loan->maturity_date)->format('m/d/Y') }}"
+                                                                name="disbursement_date"
                                                                 placeholder="Select loan disbursement date"
                                                                 data-toggle="datetimepicker">
                                                             <div class="input-group-append">
@@ -130,7 +132,7 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-md-6">
+                                                <div class="col-md-8">
                                                     <div class="form-group">
                                                         <label for="gracePeriodType">Grace Period</label>
                                                         <div class="input-group">
@@ -151,6 +153,22 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="fees_id" class="form-label">Periodic Fees</label>
+                                                        <select class="form-control select2" data-toggle="select2"
+                                                            multiple="multiple" name="periodic_fees_id[]" id="periodic_fees_id">
+                                                            <option></option>
+                                                            @foreach ($periodic_fees as $data)
+                                                                <option value="{{ $data->id }}">{{ $data->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <span class="invalid-feedback"></span>
+                                                    </div>
+                                                </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="fees_id" class="form-label">Late Repayment
@@ -167,6 +185,7 @@
                                                     </div>
                                                 </div>
                                             </div>
+
                                         </div>
                                     </section>
                                     <div class="row">
@@ -215,7 +234,7 @@ $officers = \App\Models\LoanOfficer::where('loan_id', $loan->id)->get();
 @section('scripts')
     <script type="text/javascript">
         "use strict";
-        $("#staff_member,#fees_id").select2({
+        $("#staff_member,#fees_id,#periodic_fees_id").select2({
             placeholder: 'Select'
         })
         $('#disbursement_date').datepicker({

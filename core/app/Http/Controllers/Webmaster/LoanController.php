@@ -1534,6 +1534,9 @@ class LoanController extends Controller
 
       $page_title = 'Loan Dashboard - ' . $loan_no;
       $loan = Loan::where('loan_no', $loan_no)->first();
+      $per_fees = $per_fees = calculateTotalPeriodicFees($loan->periodic_fees ?? [],$loan->principal_amount);
+      $loan->repayment_amount += $per_fees;
+      // return response()->json($loan);
       $mbrs = Member::orderBy('fname')->get();
       $guarantorMembers = LoanGuarantor::where('is_member', 1)->pluck('member_id')->toArray();
       $members = $mbrs->whereNotIn('id', $guarantorMembers);
@@ -2099,6 +2102,10 @@ class LoanController extends Controller
          $loan->status = $request->status;
          $loan->disbursement_date = $formattedDate;
          $loan->disbursment_amount = $loan->principal_amount;
+         $loan->periodic_fees = is_string($request->periodic_fees_id)
+         ? json_decode($request->periodic_fees_id, true)
+         : ($request->periodic_fees_id ?? []);
+
          $loan->save();
 
          //disbursing officer
@@ -2135,7 +2142,7 @@ class LoanController extends Controller
                $loan->loan_due_date = $first_installment_date;
                $loan->grace_period           = $request->grace_period_value;
                $loan->grace_period_in        = $request->grace_period_type;
-               $loan->late_repayment_fees = !empty($request->fees_id) 
+               $loan->late_repayment_fees = !empty($request->fees_id)
                ? implode(',', $request->fees_id) 
                : '';
                $loan->save();
@@ -3599,7 +3606,10 @@ class LoanController extends Controller
             throw new \InvalidArgumentException('Invalid interest method');
       }
 
+         $per_fees = 0;
+
          if ($request->has('loanSchedule')) {
+             $per_fees = calculateTotalPeriodicFees($loan->periodic_fees ?? [],$loan->principal_amount);
             if(!$pdfGen){
                //Get existing loan schedules ordered by due_date
                $existingSchedules = LoanRepaymentSchedule::where('loan_id', $loan->id)
@@ -3632,9 +3642,14 @@ class LoanController extends Controller
                   $schedule['proof_of_payment'] = $matchingSchedule['proof_of_payment'];
                   $schedule['payment_mode'] = $matchingSchedule['payment_mode'];
                   $schedule['member_id'] = $matchingSchedule['member_id'];
+                  (float)$schedule['total_payment'] += $per_fees;
             }
          }
       }
+
+
+      // return response()->json($repaymentSchedule);
+      // return response()->json($periodic_fees);
 
 
 
@@ -3643,6 +3658,7 @@ class LoanController extends Controller
       $view = view('webmaster.loans.individual_loanscheduler', compact(
          'loanAmount',
          'interestRate',
+         'per_fees',
          'loanTermInYears',
          'totalInterest',
          'totalRepayment',

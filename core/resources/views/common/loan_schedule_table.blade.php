@@ -6,6 +6,7 @@
             <th>Repayment Frequency</th>
             <th>Principal</th>
             <th>Total Interest</th>
+            <th>Total Periodic Fees</th>
             <th>Total Repayment</th>
         </tr>
     </thead>
@@ -16,7 +17,8 @@
             <td>{{ ucfirst($repaymentPeriod) }}</td>
             <td>{{ number_format($loanAmount) }}</td>
             <td>{{ number_format($totalInterest) }}</td>
-            <td>{{ number_format($totalRepayment) }}</td>
+             <td>{{ number_format($per_fees) }}</td>
+            <td>{{ number_format($totalRepayment + $per_fees) }}</td>
         </tr>
     </tbody>
 </table>
@@ -30,7 +32,7 @@
             <th></th>
             <th>Interest Amount</th>
             <th></th>
-            <th>Periodic Installment</th>
+            <th>Periodic Installment(With Fees)</th>
             <th>Principal Balance</th>
             <th>Amount Paid</th>
             <th>Repayment Status</th>
@@ -123,7 +125,7 @@
             <td></td>
             <td>{{ number_format($totalInterest) }}</td>
             <td></td>
-            <td>{{ number_format($totalRepayment) }}</td>
+            <td>{{ number_format($totalRepayment+ $per_fees) }}</td>
         </tr>
     </tbody>
 </table>

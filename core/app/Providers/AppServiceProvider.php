@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use \Carbon\Carbon;
+use App\Models\Fee;
 use App\Models\Setting;
 use App\Models\Tenants;
 use App\Services\CoaService;
@@ -46,12 +47,15 @@ class AppServiceProvider extends ServiceProvider
             function ($view) {
                  // Get tenant from session first
                 $settings = Session::get('tenant');
-                if (!$settings) {
-                    $user = Auth::guard('webmaster')->user();
-                    $settings = $user ? $user->tenant : null;
+                if ($settings) {
+                    // $fees=Fee::where('period','other')->get();
+                    $periodic_fees = Fee::where('period', '!=', 'other')->get();
+                     $view->with('gs', $settings);
+                     $view->with('settings', $settings);
+                    //  $view->with('fees',$fees);
+                    $view->with('periodic_fees',$periodic_fees);
                 }
-                $view->with('gs', $settings);
-                 $view->with('settings', $settings);
+               
             }
         );
         view()->composer('webmaster.partials.topbar', function ($view) {

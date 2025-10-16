@@ -11,6 +11,10 @@ class Loan extends Model
 {
     use HasFactory,BelongsToTenant;
 
+    protected $casts=[
+        'periodic_fees'=>'json',
+    ];
+
     public function member() {
         return $this->hasOne(Member::class, 'id', 'member_id');
     }
