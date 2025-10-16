@@ -234,7 +234,7 @@ class DashboardController extends Controller
        as penalty_amount,created_at as date')->first();
 
     $monthlyLoanData = Loan::selectRaw('
-       DATE_FORMAT(created_at, "%Y-%m") as date,
+       DATE_FORMAT(disbursement_date, "%Y-%m") as date,
        SUM(principal_amount) as principal_amount,
        SUM(interest_amount) as interest_amount,
        SUM(repayment_amount) as loan_amount,
