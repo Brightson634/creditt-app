@@ -114,7 +114,8 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-4 amountDiv" style="display: {{ $fee->rate_type === 'fixed' ? 'block' : 'none' }};">
+                            <div class="col-md-4 amountDiv"
+                                style="display: {{ $fee->rate_type === 'fixed' ? 'block' : 'none' }};">
                                 <div class="form-group">
                                     <label for="amount" class="form-label">Amount</label>
                                     <input type="text" value="{{ $fee->amount }}" name="amount" id="amount"
@@ -122,7 +123,8 @@
                                     <span class="invalid-feedback"></span>
                                 </div>
                             </div>
-                            <div class="col-md-4 rateDiv" style="display:{{ $fee->rate_type === 'percent' ? 'block' : 'none' }};">
+                            <div class="col-md-4 rateDiv"
+                                style="display:{{ $fee->rate_type === 'percent' ? 'block' : 'none' }};">
                                 <div class="form-group">
                                     <label for="rate" class="form-label">Rate</label>
                                     <input type="text" value="{{ $fee->rate }}" name="rate" id="rate"
@@ -154,7 +156,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="account_id" class="form-label">Account</label>
-                                    <select name="account_id" class="form-control accounts-dropdown account_id" required style="width: 100%;">
+                                    <select name="account_id" class="form-control accounts-dropdown account_id" required
+                                        style="width: 100%;">
                                         <option></option>
                                         @foreach ($accounts_array as $account)
                                             <option value="{{ $account['id'] }}"
@@ -179,8 +182,6 @@
                 </div>
             </div>
         </div>
-    </div>
-
     </div>
 @endsection
 
@@ -215,7 +216,7 @@
                 e.preventDefault();
                 $("#btn_fee").html(
                     '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span class="sr-only">Loading...</span> Adding'
-                    );
+                );
                 $("#btn_fee").prop("disabled", true);
                 $.ajax({
                     url: '{{ route('webmaster.fee.update') }}',

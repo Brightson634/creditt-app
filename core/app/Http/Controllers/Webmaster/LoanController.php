@@ -482,7 +482,7 @@ class LoanController extends Controller
             } elseif ($fee->rate_type === 'range') {
                   $feeRanges = FeeRange::where('fee_id', $fee->id)->get();
                   foreach ($feeRanges as $range) {
-                     if ($request->principal_amount >= $range->min_amount && $request->principal_amount <= $range->max_amount) {
+                     if ($request->principal_amount <= $range->max_amount) {
                         $amount = $range->amount;
                         break;
                      }
@@ -1099,7 +1099,7 @@ class LoanController extends Controller
                } elseif ($fee->rate_type === 'range') {
                      $feeRanges = FeeRange::where('fee_id', $fee->id)->get();
                      foreach ($feeRanges as $range) {
-                        if ($request->principal_amount >= $range->min_amount && $request->principal_amount <= $range->max_amount) {
+                        if ($request->principal_amount <= $range->max_amount) {
                            $amount = $range->amount;
                            break;
                         }

@@ -550,6 +550,7 @@ class TransactionController extends Controller
                                         ->where('operation_date',$request->payment_date)
                                         ->where('type','debit')
                                         ->first();
+                // return response()->json($existing_deposit);
                 $default_payment_account = ! empty($existing_payment) ? AccountingAccount::find($existing_payment->accounting_account_id) : null;
                 $default_deposit_to = ! empty($existing_deposit) ? AccountingAccount::find($existing_deposit->accounting_account_id) : null;
                 $note = ! empty($existing_deposit) ? $existing_deposit->note  : null;
