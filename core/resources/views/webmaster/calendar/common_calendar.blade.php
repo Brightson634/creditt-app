@@ -148,6 +148,13 @@
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
+                        <div class="mb-3">
+                            <label for="payment_date" class="form-label">Payment Date</label>
+                            <input type="date" class="form-control" name="payment_date" id="payment_date" required>
+                            @error('payment_date')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
 
                         <div class="mb-3">
                             <label for="loan_account" class="form-label">
@@ -207,6 +214,50 @@
             $('#repaymentModal').on('shown.bs.modal', function() {
                 $('#loan_account').select2({
                     dropdownParent: $('#repaymentModal')
+                });
+            });
+
+            $('#repaymentForm').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    method: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function() {
+                        $('.submitPayment').prop('disabled', true).text('Processing...');
+                    },
+                    success: function(response) {
+                        $('.submitPayment').prop('disabled', false).text('Submit Payment');
+
+                        if (response.success) {
+                            // Create an iframe for the receipt
+                            const receiptFrame = document.createElement('iframe');
+                            receiptFrame.style.display = 'none';
+                            document.body.appendChild(receiptFrame);
+                            receiptFrame.contentDocument.open();
+                            receiptFrame.contentDocument.write(response.receipt);
+                            receiptFrame.contentDocument.close();
+
+                            // Trigger print inside iframe
+                            receiptFrame.contentWindow.focus();
+                            receiptFrame.contentWindow.print();
+                            toastr.success(response.message);
+                            $("#repaymentModal").modal('hide');
+                            calendar.refetchEvents();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                        
+                    },
+                    error: function(xhr) {
+                        $('.submitPayment').prop('disabled', false).text('Submit Payment');
+                        toastr.error('An error occurred while saving payment.');
+                        console.error(xhr.responseText);
+                    }
                 });
             });
             var note = '{{ session('note') }}';
