@@ -4,21 +4,36 @@
 @endsection
 @section('content')
     <div class="page-heading">
-        <div class="az-dashboard-nav">
-            <nav class="nav">
-                <a class="nav-link active" data-toggle="tab" href="#overview">Overview</a>
-                <a class="nav-link" data-toggle="tab" href="#guarantors" role="tab" aria-controls="guarantors"
-                    aria-selected="false">Guarantors</a>
-                <a class="nav-link" data-toggle="tab" href="#collaterals" role="tab" aria-controls="collaterals"
-                    aria-selected="false">Collaterals</a>
-                <a class="nav-link" data-toggle="tab"href="#repayments" role="tab" aria-controls="repayments"
-                    aria-selected="false">Repayments</a>
-                <a class="nav-link" data-toggle="tab" href="#repaymentschedule" role='tab'
-                    aria-controls="repaymentschedule" aria-selected="false">Repayment Schedule</a>
-                <a class="nav-link" data-toggle="tab" href="#documents" role='tab' aria-controls="documents"
-                    aria-selected="false">Documents</a>
+        <div class="az-dashboard-nav"
+            style="background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%); border-radius: 10px; padding: 15px 20px; margin-bottom: 20px; border-left: 5px solid #007bff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);">
+            <nav class="nav" style="flex: 1;">
+                <a class="nav-link active d-flex align-items-center" data-toggle="tab" href="#overview"
+                    style="color: #007bff; font-weight: 600; padding: 8px 15px; border-radius: 6px; margin-right: 10px; background-color: rgba(0, 123, 255, 0.1);"><i
+                        class="fas fa-chart-line mr-2"></i>Overview</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#guarantors" role="tab"
+                    aria-controls="guarantors" aria-selected="false"
+                    style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i
+                        class="fas fa-user-shield mr-2"></i>Guarantors</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#collaterals" role="tab"
+                    aria-controls="collaterals" aria-selected="false"
+                    style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i
+                        class="fas fa-lock mr-2"></i>Collaterals</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#repayments" role="tab"
+                    aria-controls="repayments" aria-selected="false"
+                    style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i
+                        class="fas fa-cash-register mr-2"></i>Repayments</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#repaymentschedule" role='tab'
+                    aria-controls="repaymentschedule" aria-selected="false"
+                    style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i
+                        class="fas fa-calendar-alt mr-2"></i>Repayment Schedule</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#documents" role='tab'
+                    aria-controls="documents" aria-selected="false"
+                    style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; transition: all 0.3s ease;"><i
+                        class="fas fa-file-alt mr-2"></i>Documents</a>
             </nav>
-            <a class=" btn btn-indigo btn-sm float-right" href="{{ route('webmaster.loan.create') }}">New Loan</a>
+            <a class="btn btn-primary btn-sm" href="{{ route('webmaster.loan.create') }}"
+                style="white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);"><i
+                    class="fas fa-plus mr-2"></i>New Loan</a>
         </div>
         <div class="az-content-header d-block d-md-flex">
             <div>
@@ -285,28 +300,28 @@
                                     @endif
 
                                     <!-- <button type="button" class="btn btn-xs btn-warning" data-toggle="modal" data-target="#discardModel"> <i class="fa fa-trash"></i> Discard </button>
-                                                                                                               <div class="modal fade" id="discardModel" tabindex="-1" role="dialog" aria-hidden="true">
-                                                                                                                  <div class="modal-dialog modal-dialog-centered" role="document">
-                                                                                                                  <div class="modal-content">
-                                                                                                                     <div class="modal-body">
-                                                                                                                        <h4 class="card-title mb-4"> Discard Loan </h4>
-                                                                                                                        <form action="#" method="POST" id="discard_form">
-                                                                                                                          @csrf
-                                                                                                                          <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
-                                                                                                                          <div class="form-group mb-3">
-                                                                                                                                <label for="expense_item">Specify the reason(s) for discarding loan</label>
-                                                                                                                                <textarea name="borrower_statment" class="form-control" id="borrower_statment" rows="6"></textarea>
-                                                                                                                                <span class="invalid-feedback"></span>
-                                                                                                                            </div>
-                                                                                                                            <div class="form-group">
-                                                                                                                               <button type="button" class="btn btn-sm btn-dark" data-dismiss="modal">Cancel</button>
-                                                                                                                               <button type="submit" class="btn btn-sm btn-info" id="btn_payment">Discard Loan</button>
-                                                                                                                            </div>
-                                                                                                                        </form>
-                                                                                                                     </div>
-                                                                                                                  </div>
-                                                                                                               </div>
-                                                                                                            </div> -->
+                                                                                                                       <div class="modal fade" id="discardModel" tabindex="-1" role="dialog" aria-hidden="true">
+                                                                                                                          <div class="modal-dialog modal-dialog-centered" role="document">
+                                                                                                                          <div class="modal-content">
+                                                                                                                             <div class="modal-body">
+                                                                                                                                <h4 class="card-title mb-4"> Discard Loan </h4>
+                                                                                                                                <form action="#" method="POST" id="discard_form">
+                                                                                                                                  @csrf
+                                                                                                                                  <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
+                                                                                                                                  <div class="form-group mb-3">
+                                                                                                                                        <label for="expense_item">Specify the reason(s) for discarding loan</label>
+                                                                                                                                        <textarea name="borrower_statment" class="form-control" id="borrower_statment" rows="6"></textarea>
+                                                                                                                                        <span class="invalid-feedback"></span>
+                                                                                                                                    </div>
+                                                                                                                                    <div class="form-group">
+                                                                                                                                       <button type="button" class="btn btn-sm btn-dark" data-dismiss="modal">Cancel</button>
+                                                                                                                                       <button type="submit" class="btn btn-sm btn-info" id="btn_payment">Discard Loan</button>
+                                                                                                                                    </div>
+                                                                                                                                </form>
+                                                                                                                             </div>
+                                                                                                                          </div>
+                                                                                                                       </div>
+                                                                                                                    </div> -->
 
 
                                 </div>
@@ -408,8 +423,13 @@
         <!--guarantors-->
         <div class="tab-pane fade" id="guarantors" role="tabpanel" aria-labelledby="guarantors-tab">
             <div class="row">
-                <div class="col-md-12">
-                    <div class="card">
+                <div class="col-xl-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-user-shield text-primary mr-2"></i>Loan Guarantors
+                            </h6>
+                        </div>
                         <div class="card-body">
                             <div class="modal fade" id="guarantorModel" tabindex="-1">
                                 <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
@@ -529,34 +549,40 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card card-dashboard-table-six">
-                                <h6 class="card-title">Loan Guarantors <div class="float-right">
-                                        <button type="button" class="btn btn-dark btn-sm btn-theme" data-toggle="modal"
-                                            data-target="#guarantorModel"> <i class="fa fa-plus"></i> Add
-                                            Guarantor</button>
-                                    </div>
-                                </h6>
-                                @if ($guarantors->count() > 0)
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Names</th>
-                                                    <th>Email</th>
-                                                    <th>Telephone</th>
-                                                    <th>Remark</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($guarantors as $row)
-                                                    @php $i++; @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        @if ($row->is_member == 1)
-                                                            <td>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="card-title mb-0">Loan Guarantors</h6>
+                                <button type="button" class="btn btn-dark btn-sm btn-theme" data-toggle="modal"
+                                    data-target="#guarantorModel"> <i class="fa fa-plus"></i> Add
+                                    Guarantor</button>
+                            </div>
+                            @if ($guarantors->count() > 0)
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small"
+                                                    style="width: 5%">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Names
+                                                </th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Email
+                                                </th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">
+                                                    Telephone</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Remark
+                                                </th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Action
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @foreach ($guarantors as $row)
+                                                @php $i++; @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    @if ($row->is_member == 1)
+                                                        <td class="border-bottom">
+                                                            <span class="text-dark font-weight-500">
                                                                 @if (optional($row->member)->member_type == 'individual')
                                                                     {{ $row->member->title }} {{ $row->member->fname }}
                                                                     {{ $row->member->lname }}
@@ -564,188 +590,204 @@
                                                                 @if (optional($row->member)->member_type == 'group')
                                                                     {{ $row->member->fname }}
                                                                 @endif
-                                                            </td>
-                                                            <td>{{ optional($row->member)->email }}</td>
-                                                            <td>{{ optional($row->member)->telephone }}</td>
-                                                            <td>Member</td>
+                                                            </span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span
+                                                                class="text-dark small">{{ optional($row->member)->email }}</span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span
+                                                                class="text-dark small">{{ optional($row->member)->telephone }}</span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span class="badge badge-info">Member</span>
+                                                        </td>
+                                                    @endif
+                                                    @if ($row->is_member == 0 && $row->member)
+                                                        <td class="border-bottom">
+                                                            <span
+                                                                class="text-dark font-weight-500">{{ $row->name }}</span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span class="text-dark small">{{ $row->email }}</span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span class="text-dark small">{{ $row->telephone }}</span>
+                                                        </td>
+                                                        <td class="border-bottom">
+                                                            <span class="badge badge-warning">Non Member</span>
+                                                        </td>
+                                                    @endif
+                                                    <td class="border-bottom">
+                                                        @if ($row->is_member == 1 && $row->member)
+                                                            <a href="{{ route('webmaster.member.dashboard', $row->member->member_no) }}"
+                                                                class="btn btn-xs btn-theme"><i class="fa fa-eye"></i></a>
                                                         @endif
                                                         @if ($row->is_member == 0 && $row->member)
-                                                            <td>{{ $row->name }}</td>
-                                                            <td>{{ $row->email }}</td>
-                                                            <td>{{ $row->telephone }}</td>
-                                                            <td>Non Memeber</td>
-                                                        @endif
-                                                        <td>
-                                                            @if ($row->is_member == 1 && $row->member)
-                                                                <a href="{{ route('webmaster.member.dashboard', $row->member->member_no) }}"
-                                                                    class="btn btn-xs btn-theme"><i
-                                                                        class="fa fa-eye"></i></a>
-                                                            @endif
-                                                            @if ($row->is_member == 0 && $row->member)
-                                                                <button type="button" class="btn btn-xs btn-theme"
-                                                                    data-toggle="modal"
-                                                                    data-target="#editGuarantorModel{{ $row->id }}">
-                                                                    <i class="far fa-edit"></i></button>
-
-                                                                <div class="modal fade"
-                                                                    id="editGuarantorModel{{ $row->id }}"
-                                                                    tabindex="-1">
-                                                                    <div class="modal-dialog modal-dialog-centered"
-                                                                        role="document">
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-body">
-                                                                                <h4 class="card-title mb-4"> Edit Loan
-                                                                                    Guarantor Information</h4>
-                                                                                <form action="#" method="POST"
-                                                                                    class="edit_guarantor_form">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="id"
-                                                                                        value="{{ $row->id }}">
-                                                                                    <div class="form-group row">
-                                                                                        <label for="name"
-                                                                                            class="col-sm-3 col-form-label">Names</label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <input type="text"
-                                                                                                name="name"
-                                                                                                id="name"
-                                                                                                class="form-control"
-                                                                                                value="{{ $row->name }}">
-                                                                                            <span
-                                                                                                class="invalid-feedback"></span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="form-group row">
-                                                                                        <label for="email"
-                                                                                            class="col-sm-3 col-form-label">Email</label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <input type="email"
-                                                                                                name="email"
-                                                                                                id="email"
-                                                                                                class="form-control"
-                                                                                                value="{{ $row->email }}">
-                                                                                            <span
-                                                                                                class="invalid-feedback"></span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="form-group row">
-                                                                                        <label for="telephone"
-                                                                                            class="col-sm-3 col-form-label">Telephone</label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <input type="text"
-                                                                                                name="telephone"
-                                                                                                id="telephone"
-                                                                                                class="form-control"
-                                                                                                value="{{ $row->telephone }}">
-                                                                                            <span
-                                                                                                class="invalid-feedback"></span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="form-group row">
-                                                                                        <label for="occupation"
-                                                                                            class="col-sm-3 col-form-label">Occupation</label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <input type="text"
-                                                                                                name="occupation"
-                                                                                                id="occupation"
-                                                                                                class="form-control"
-                                                                                                value="{{ $row->occupation }}">
-                                                                                            <span
-                                                                                                class="invalid-feedback"></span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                    <div class="form-group row">
-                                                                                        <label for="address"
-                                                                                            class="col-sm-3 col-form-label">Address</label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <textarea name="address" class="form-control" id="address" rows="2">{{ $row->address }}</textarea>
-                                                                                            <span
-                                                                                                class="invalid-feedback"></span>
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                    <div class="form-group row">
-                                                                                        <label
-                                                                                            class="col-sm-3 col-form-label"></label>
-                                                                                        <div class="col-sm-9">
-                                                                                            <div class="form-group">
-                                                                                                <button type="button"
-                                                                                                    class="btn btn-sm btn-secondary"
-                                                                                                    data-dismiss="modal">Cancel</button>
-                                                                                                <button type="submit"
-                                                                                                    class="btn btn-sm btn-theme edit_guarantor">Update
-                                                                                                    Guarantor</button>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            @endif
-                                                            <button type="button" class="btn btn-xs btn-danger"
+                                                            <button type="button" class="btn btn-xs btn-theme"
                                                                 data-toggle="modal"
-                                                                data-target="#deleteGuarantorModel{{ $row->id }}"> <i
-                                                                    class="fa fa-trash"></i></button>
+                                                                data-target="#editGuarantorModel{{ $row->id }}">
+                                                                <i class="far fa-edit"></i></button>
+
                                                             <div class="modal fade"
-                                                                id="deleteGuarantorModel{{ $row->id }}"
-                                                                tabindex="-1" role="dialog" aria-hidden="true">
-                                                                <div class="modal-dialog modal-sm modal-dialog-centered"
+                                                                id="editGuarantorModel{{ $row->id }}"
+                                                                tabindex="-1">
+                                                                <div class="modal-dialog modal-dialog-centered"
                                                                     role="document">
-                                                                    <div class="modal-content border-0">
+                                                                    <div class="modal-content">
                                                                         <div class="modal-body">
-                                                                            <div class="alert alert-fwarning"
-                                                                                role="alert">
-                                                                                <i
-                                                                                    class="fa fa-exclamation-triangle d-block display-4 mt-2 mb-3 text-warning text-center"></i>
-                                                                                <h3 class="text-center">Delete Guarantor
-                                                                                    {{ $row->name }}?</h3>
-                                                                                <form action="#" method="POST"
-                                                                                    class="delete_guarantor_form">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="id"
-                                                                                        value="{{ $row->id }}">
-                                                                                    <div
-                                                                                        class="form-group text-center mt-3">
-                                                                                        <button type="button"
-                                                                                            class="btn btn-dark"
-                                                                                            data-dismiss="modal">No,
-                                                                                            Cancel</button>
-                                                                                        <button type="submit"
-                                                                                            class="btn btn-danger delete_guarantor">Yes,
-                                                                                            Delete</button>
+                                                                            <h4 class="card-title mb-4"> Edit Loan
+                                                                                Guarantor Information</h4>
+                                                                            <form action="#" method="POST"
+                                                                                class="edit_guarantor_form">
+                                                                                @csrf
+                                                                                <input type="hidden" name="id"
+                                                                                    value="{{ $row->id }}">
+                                                                                <div class="form-group row">
+                                                                                    <label for="name"
+                                                                                        class="col-sm-3 col-form-label">Names</label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <input type="text"
+                                                                                            name="name" id="name"
+                                                                                            class="form-control"
+                                                                                            value="{{ $row->name }}">
+                                                                                        <span
+                                                                                            class="invalid-feedback"></span>
                                                                                     </div>
-                                                                                </form>
-                                                                            </div>
+                                                                                </div>
+                                                                                <div class="form-group row">
+                                                                                    <label for="email"
+                                                                                        class="col-sm-3 col-form-label">Email</label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <input type="email"
+                                                                                            name="email" id="email"
+                                                                                            class="form-control"
+                                                                                            value="{{ $row->email }}">
+                                                                                        <span
+                                                                                            class="invalid-feedback"></span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="form-group row">
+                                                                                    <label for="telephone"
+                                                                                        class="col-sm-3 col-form-label">Telephone</label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <input type="text"
+                                                                                            name="telephone"
+                                                                                            id="telephone"
+                                                                                            class="form-control"
+                                                                                            value="{{ $row->telephone }}">
+                                                                                        <span
+                                                                                            class="invalid-feedback"></span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="form-group row">
+                                                                                    <label for="occupation"
+                                                                                        class="col-sm-3 col-form-label">Occupation</label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <input type="text"
+                                                                                            name="occupation"
+                                                                                            id="occupation"
+                                                                                            class="form-control"
+                                                                                            value="{{ $row->occupation }}">
+                                                                                        <span
+                                                                                            class="invalid-feedback"></span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="form-group row">
+                                                                                    <label for="address"
+                                                                                        class="col-sm-3 col-form-label">Address</label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <textarea name="address" class="form-control" id="address" rows="2">{{ $row->address }}</textarea>
+                                                                                        <span
+                                                                                            class="invalid-feedback"></span>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="form-group row">
+                                                                                    <label
+                                                                                        class="col-sm-3 col-form-label"></label>
+                                                                                    <div class="col-sm-9">
+                                                                                        <div class="form-group">
+                                                                                            <button type="button"
+                                                                                                class="btn btn-sm btn-secondary"
+                                                                                                data-dismiss="modal">Cancel</button>
+                                                                                            <button type="submit"
+                                                                                                class="btn btn-sm btn-theme edit_guarantor">Update
+                                                                                                Guarantor</button>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </form>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @else
-                                    <div class="d-flex flex-column align-items-center mt-5">
-                                        <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                        <span class="mt-3">No Guarantors</span>
-                                    </div>
-                                @endif
-                            </div>
+                                                        @endif
+                                                        <button type="button" class="btn btn-xs btn-danger"
+                                                            data-toggle="modal"
+                                                            data-target="#deleteGuarantorModel{{ $row->id }}"> <i
+                                                                class="fa fa-trash"></i></button>
+                                                        <div class="modal fade"
+                                                            id="deleteGuarantorModel{{ $row->id }}" tabindex="-1"
+                                                            role="dialog" aria-hidden="true">
+                                                            <div class="modal-dialog modal-sm modal-dialog-centered"
+                                                                role="document">
+                                                                <div class="modal-content border-0">
+                                                                    <div class="modal-body">
+                                                                        <div class="alert alert-fwarning" role="alert">
+                                                                            <i
+                                                                                class="fa fa-exclamation-triangle d-block display-4 mt-2 mb-3 text-warning text-center"></i>
+                                                                            <h3 class="text-center">Delete Guarantor
+                                                                                {{ $row->name }}?</h3>
+                                                                            <form action="#" method="POST"
+                                                                                class="delete_guarantor_form">
+                                                                                @csrf
+                                                                                <input type="hidden" name="id"
+                                                                                    value="{{ $row->id }}">
+                                                                                <div class="form-group text-center mt-3">
+                                                                                    <button type="button"
+                                                                                        class="btn btn-dark"
+                                                                                        data-dismiss="modal">No,
+                                                                                        Cancel</button>
+                                                                                    <button type="submit"
+                                                                                        class="btn btn-danger delete_guarantor">Yes,
+                                                                                        Delete</button>
+                                                                                </div>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @else
+                                <div class="d-flex flex-column align-items-center py-4">
+                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                    <span class="mt-3 text-muted">No Guarantors</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
         <!--collaterals-->
         <div class="tab-pane fade" id="collaterals" role="tabpanel" aria-labelledby="collaterals-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-lock text-primary mr-2"></i>Loan Collaterals
+                            </h6>
+                        </div>
                         <div class="card-body">
 
                             <div class="modal fade" id="collateralModel" tabindex="-1" role="dialog"
@@ -845,198 +887,205 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card card-dashboard-table-six">
-                                <h6 class="card-title">Loan Collaterals <div class="float-right">
-                                        <button type="button" class="btn btn-dark btn-sm btn-theme" data-toggle="modal"
-                                            data-target="#collateralModel"><i class="fa fa-plus"></i> Add
-                                            Collateral</button>
-                                    </div>
-                                </h6>
-                                @if ($collaterals->count() > 0)
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Item</th>
-                                                    <th>Collateral Name</th>
-                                                    <th>Collateral Photo</th>
-                                                    <th>Estimate Value</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($collaterals as $row)
-                                                    @php $i++; @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        <td>{{ $row->item->name }}</td>
-                                                        <td>{{ $row->name }}</td>
-                                                        <td><img src="{{ asset('assets/uploads/loans/' . $row->photo) }}"
-                                                                alt="" width="50"></td>
-                                                        <td>{!! showAmount($row->estimate_value) !!}</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-xs btn-theme"
-                                                                data-toggle="modal"
-                                                                data-target="#editCollateralModel{{ $row->id }}"> <i
-                                                                    class="far fa-edit"></i></button>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="card-title mb-0">Loan Collaterals</h6>
+                                <button type="button" class="btn btn-dark btn-sm btn-theme" data-toggle="modal"
+                                    data-target="#collateralModel"><i class="fa fa-plus"></i> Add Collateral</button>
+                            </div>
+                            @if ($collaterals->count() > 0)
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small"
+                                                    style="width: 5%">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Item
+                                                </th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">
+                                                    Collateral Name</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Photo
+                                                </th>
+                                                <th
+                                                    class="border-0 text-muted font-weight-600 text-uppercase small text-right">
+                                                    Estimate Value</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Action
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @foreach ($collaterals as $row)
+                                                @php $i++; @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">{{ $row->item->name }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ $row->name }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <img src="{{ asset('assets/uploads/loans/' . $row->photo) }}"
+                                                            alt="" width="50" class="rounded">
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span
+                                                            class="text-dark font-weight-600">{!! showAmount($row->estimate_value) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <button type="button" class="btn btn-xs btn-theme"
+                                                            data-toggle="modal"
+                                                            data-target="#editCollateralModel{{ $row->id }}"> <i
+                                                                class="far fa-edit"></i></button>
 
-                                                            <div class="modal fade"
-                                                                id="editCollateralModel{{ $row->id }}"
-                                                                tabindex="-1">
-                                                                <div class="modal-dialog modal-dialog-centered"
-                                                                    role="document">
-                                                                    <div class="modal-content">
-                                                                        <div class="modal-body">
-                                                                            <h4 class="card-title mb-4"> Edit Loan
-                                                                                Collateral
-                                                                                Information</h4>
+                                                        <div class="modal fade"
+                                                            id="editCollateralModel{{ $row->id }}" tabindex="-1">
+                                                            <div class="modal-dialog modal-dialog-centered"
+                                                                role="document">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-body">
+                                                                        <h4 class="card-title mb-4"> Edit Loan
+                                                                            Collateral
+                                                                            Information</h4>
+                                                                        <form action="#" method="POST"
+                                                                            class="edit_collateral_form">
+                                                                            @csrf
+                                                                            <input type="hidden" name="id"
+                                                                                value="{{ $row->id }}">
+                                                                            <div class="form-group">
+                                                                                <label for="item_id">Collateral
+                                                                                    Item</label>
+                                                                                <select class="form-control"
+                                                                                    name="item_id" id="item_id">
+                                                                                    @foreach ($collateral_items as $data)
+                                                                                        <option
+                                                                                            {{ $data->id == $row->item_id ? 'selected' : '' }}
+                                                                                            value="{{ $data->id }}">
+                                                                                            {{ $data->name }}
+                                                                                        </option>
+                                                                                    @endforeach
+                                                                                </select>
+                                                                                <span class="invalid-feedback"></span>
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="collateral_name">Collateral
+                                                                                    Name</label>
+                                                                                <input type="text"
+                                                                                    name="collateral_name"
+                                                                                    id="collateral_name"
+                                                                                    class="form-control"
+                                                                                    value="{{ $row->name }}">
+                                                                                <span class="invalid-feedback"></span>
+                                                                            </div>
+
+                                                                            <div class="form-group">
+                                                                                <label for="collateral_photo1">Collateral
+                                                                                    Photo</label>
+                                                                                <div class="image-upload image-uploadx">
+                                                                                    <div class="thumb thumbx">
+                                                                                        <img alt="image"
+                                                                                            class="mr-3 collateral_preview1"
+                                                                                            src="{{ asset('assets/uploads/loans/' . $row->photo) }}"
+                                                                                            width="60">
+                                                                                        <div class="upload-file">
+                                                                                            <input type="file"
+                                                                                                name="collateral_photo"
+                                                                                                class="form-control file-upload collateral_photo1">
+                                                                                            <label for="collateral_photo1"
+                                                                                                class="btn bg-secondary">upload
+                                                                                                photo </label>
+                                                                                            <span
+                                                                                                class="invalid-feedback"></span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                            <div class="form-group">
+                                                                                <label for="estimate_value">Estimate
+                                                                                    Cost
+                                                                                    Value</label>
+                                                                                <input type="text"
+                                                                                    name="estimate_value"
+                                                                                    id="estimate_value"
+                                                                                    class="form-control"
+                                                                                    value="{{ $row->estimate_value }}">
+                                                                                <span class="invalid-feedback"></span>
+                                                                            </div>
+
+                                                                            <div class="form-group">
+                                                                                <label for="remarks">Collateral
+                                                                                    Remarks</label>
+                                                                                <textarea name="remarks" class="form-control" id="remarks" rows="3">{{ $row->remarks }}</textarea>
+                                                                                <span class="invalid-feedback"></span>
+                                                                            </div>
+
+
+                                                                            <div class="form-group">
+                                                                                <button type="button"
+                                                                                    class="btn btn-sm btn-secondary"
+                                                                                    data-dismiss="modal">Cancel</button>
+                                                                                <button type="submit"
+                                                                                    class="btn btn-sm btn-theme edit_collateral">Update
+                                                                                    Collateral</button>
+                                                                            </div>
+
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <button type="button" class="btn btn-xs btn-danger"
+                                                            data-toggle="modal"
+                                                            data-target="#deleteCollateralModel{{ $row->id }}">
+                                                            <i class="fa fa-trash"></i></button>
+                                                        <div class="modal fade"
+                                                            id="deleteCollateralModel{{ $row->id }}" tabindex="-1"
+                                                            role="dialog" aria-hidden="true">
+                                                            <div class="modal-dialog modal-sm modal-dialog-centered"
+                                                                role="document">
+                                                                <div class="modal-content border-0">
+                                                                    <div class="modal-body">
+                                                                        <div class="alert alert-fwarning" role="alert">
+                                                                            <i
+                                                                                class="fa fa-exclamation-triangle d-block display-4 mt-2 mb-3 text-warning text-center"></i>
+                                                                            <h3 class="text-center">Delete Collateral
+                                                                                {{ $row->name }}?</h3>
                                                                             <form action="#" method="POST"
-                                                                                class="edit_collateral_form">
+                                                                                class="delete_collateral_form">
                                                                                 @csrf
                                                                                 <input type="hidden" name="id"
                                                                                     value="{{ $row->id }}">
-                                                                                <div class="form-group">
-                                                                                    <label for="item_id">Collateral
-                                                                                        Item</label>
-                                                                                    <select class="form-control"
-                                                                                        name="item_id" id="item_id">
-                                                                                        @foreach ($collateral_items as $data)
-                                                                                            <option
-                                                                                                {{ $data->id == $row->item_id ? 'selected' : '' }}
-                                                                                                value="{{ $data->id }}">
-                                                                                                {{ $data->name }}
-                                                                                            </option>
-                                                                                        @endforeach
-                                                                                    </select>
-                                                                                    <span class="invalid-feedback"></span>
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="collateral_name">Collateral
-                                                                                        Name</label>
-                                                                                    <input type="text"
-                                                                                        name="collateral_name"
-                                                                                        id="collateral_name"
-                                                                                        class="form-control"
-                                                                                        value="{{ $row->name }}">
-                                                                                    <span class="invalid-feedback"></span>
-                                                                                </div>
-
-                                                                                <div class="form-group">
-                                                                                    <label
-                                                                                        for="collateral_photo1">Collateral
-                                                                                        Photo</label>
-                                                                                    <div
-                                                                                        class="image-upload image-uploadx">
-                                                                                        <div class="thumb thumbx">
-                                                                                            <img alt="image"
-                                                                                                class="mr-3 collateral_preview1"
-                                                                                                src="{{ asset('assets/uploads/loans/' . $row->photo) }}"
-                                                                                                width="60">
-                                                                                            <div class="upload-file">
-                                                                                                <input type="file"
-                                                                                                    name="collateral_photo"
-                                                                                                    class="form-control file-upload collateral_photo1">
-                                                                                                <label
-                                                                                                    for="collateral_photo1"
-                                                                                                    class="btn bg-secondary">upload
-                                                                                                    photo </label>
-                                                                                                <span
-                                                                                                    class="invalid-feedback"></span>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                </div>
-
-                                                                                <div class="form-group">
-                                                                                    <label for="estimate_value">Estimate
-                                                                                        Cost
-                                                                                        Value</label>
-                                                                                    <input type="text"
-                                                                                        name="estimate_value"
-                                                                                        id="estimate_value"
-                                                                                        class="form-control"
-                                                                                        value="{{ $row->estimate_value }}">
-                                                                                    <span class="invalid-feedback"></span>
-                                                                                </div>
-
-                                                                                <div class="form-group">
-                                                                                    <label for="remarks">Collateral
-                                                                                        Remarks</label>
-                                                                                    <textarea name="remarks" class="form-control" id="remarks" rows="3">{{ $row->remarks }}</textarea>
-                                                                                    <span class="invalid-feedback"></span>
-                                                                                </div>
-
-
-                                                                                <div class="form-group">
+                                                                                <div class="form-group text-center mt-3">
                                                                                     <button type="button"
-                                                                                        class="btn btn-sm btn-secondary"
-                                                                                        data-dismiss="modal">Cancel</button>
+                                                                                        class="btn btn-dark"
+                                                                                        data-dismiss="modal">No,
+                                                                                        Cancel</button>
                                                                                     <button type="submit"
-                                                                                        class="btn btn-sm btn-theme edit_collateral">Update
-                                                                                        Collateral</button>
+                                                                                        class="btn btn-danger delete_collateral">Yes,
+                                                                                        Delete</button>
                                                                                 </div>
-
                                                                             </form>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
+                                                        </div>
 
-                                                            <button type="button" class="btn btn-xs btn-danger"
-                                                                data-toggle="modal"
-                                                                data-target="#deleteCollateralModel{{ $row->id }}">
-                                                                <i class="fa fa-trash"></i></button>
-                                                            <div class="modal fade"
-                                                                id="deleteCollateralModel{{ $row->id }}"
-                                                                tabindex="-1" role="dialog" aria-hidden="true">
-                                                                <div class="modal-dialog modal-sm modal-dialog-centered"
-                                                                    role="document">
-                                                                    <div class="modal-content border-0">
-                                                                        <div class="modal-body">
-                                                                            <div class="alert alert-fwarning"
-                                                                                role="alert">
-                                                                                <i
-                                                                                    class="fa fa-exclamation-triangle d-block display-4 mt-2 mb-3 text-warning text-center"></i>
-                                                                                <h3 class="text-center">Delete Collateral
-                                                                                    {{ $row->name }}?</h3>
-                                                                                <form action="#" method="POST"
-                                                                                    class="delete_collateral_form">
-                                                                                    @csrf
-                                                                                    <input type="hidden" name="id"
-                                                                                        value="{{ $row->id }}">
-                                                                                    <div
-                                                                                        class="form-group text-center mt-3">
-                                                                                        <button type="button"
-                                                                                            class="btn btn-dark"
-                                                                                            data-dismiss="modal">No,
-                                                                                            Cancel</button>
-                                                                                        <button type="submit"
-                                                                                            class="btn btn-danger delete_collateral">Yes,
-                                                                                            Delete</button>
-                                                                                    </div>
-                                                                                </form>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                @else
-                                    <div class="d-flex flex-column align-items-center mt-5">
-                                        <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                        <span class="mt-3">No Collaterals</span>
-                                    </div>
-                                @endif
-                            </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @else
+                                <div class="d-flex flex-column align-items-center py-4">
+                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                    <span class="mt-3 text-muted">No Collaterals</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -1047,47 +1096,84 @@
             <div class="row">
                 <div class="col-xl-12">
                     @if ($repayments->count() > 0)
-                        <h6 class="card-title">Loan Repayments</h6>
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Loan Due Date</th>
-                                        <th>Loan Amount Due</th>
-                                        <th>Repaid Amount</th>
-                                        <th>Balance Amount</th>
-                                        <th>Paid On</th>
-                                        <th>Payment Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($repayments as $row)
-                                        <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ dateFormat($row->due_date) }}</td>
-                                            <td>{!! showAmount($row->amount_due) !!}</td>
-                                            <td>{!! showAmount($row->amount_paid) !!}</td>
-                                            <td>{!! showAmount($row->balance_amount) !!}</td>
-                                            <td>{{ dateFormat($row->payment_date) }}</td>
-                                            <td>
-                                                @if ($row->payment_status === 'partial')
-                                                    <span class="badge bg-warning text-dark">Partial</span>
-                                                @elseif ($row->payment_status === 'paid')
-                                                    <span class="badge bg-success">Full</span>
-                                                @else
-                                                    <span class="badge bg-secondary">Unknown</span>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-white border-bottom pt-4 pb-3">
+                                <h6 class="card-title mb-0 text-dark font-weight-600">
+                                    <i class="fas fa-cash-register text-primary mr-2"></i>Loan Repayments
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small"
+                                                    style="width: 5%">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Due
+                                                    Date</th>
+                                                <th
+                                                    class="border-0 text-muted font-weight-600 text-uppercase small text-right">
+                                                    Amount Due</th>
+                                                <th
+                                                    class="border-0 text-muted font-weight-600 text-uppercase small text-right">
+                                                    Repaid Amount</th>
+                                                <th
+                                                    class="border-0 text-muted font-weight-600 text-uppercase small text-right">
+                                                    Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Paid
+                                                    On</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Status
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($repayments as $row)
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $loop->iteration }}</td>
+                                                    <td class="border-bottom">
+                                                        <span
+                                                            class="text-dark small">{{ dateFormat($row->due_date) }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span
+                                                            class="text-dark font-weight-600">{!! showAmount($row->amount_due) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span
+                                                            class="text-success font-weight-600">{!! showAmount($row->amount_paid) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span
+                                                            class="text-warning font-weight-600">{!! showAmount($row->balance_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span
+                                                            class="text-dark small">{{ dateFormat($row->payment_date) }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        @if ($row->payment_status === 'partial')
+                                                            <span class="badge badge-warning">Partial</span>
+                                                        @elseif ($row->payment_status === 'paid')
+                                                            <span class="badge badge-success">Full</span>
+                                                        @else
+                                                            <span class="badge badge-secondary">Unknown</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     @else
-                        <div class="d-flex flex-column align-items-center mt-5">
-                            <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                            <span class="mt-3">No Repayments</span>
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body py-4">
+                                <div class="d-flex flex-column align-items-center py-4">
+                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                    <span class="mt-3 text-muted">No Repayments</span>
+                                </div>
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -1097,11 +1183,16 @@
         <div class="tab-pane fade" id="repaymentschedule" role="tabpanel" aria-labelledby="repaymentschedule-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title text-left">{{ ucwords(strtolower($loan->member->title)) }}.
+                    <div class="card"
+                        style="border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); border: none; background-color: #f8f9fa;">
+                        <div class="card-header"
+                            style="background-color: transparent; border-bottom: none; padding: 20px;">
+                            <h5 class="card-title mb-0 text-dark font-weight-600">
+                                {{ ucwords(strtolower($loan->member->title)) }}.
                                 {{ ucwords(strtolower($loan->member->fname)) }}
                                 {{ ucwords(strtolower($loan->member->lname)) }}'s Loan Repayment Schedule</h5>
+                        </div>
+                        <div class="card-body" style="padding: 20px;">
                             <div class="repaymentContainer">
 
                             </div>
@@ -1112,77 +1203,91 @@
         </div>
         <!--documents-->
         <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
-            <div class="mb-4">
-                <button type="button" class="btn btn-sm btn-theme" data-toggle="modal" data-target="#photoModel">
-                    Upload Documents/ Photos</button>
-                <div class="modal fade" id="photoModel" tabindex="-1" role="dialog"
-                    aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered" role="document">
-                        <div class="modal-content">
-
-
-                            <div class="modal-body">
-                                <h3 class="card-title mb-4">Upload Loan Document/Photo</h3>
-                                <form action="#" method="POST" id="photo_form">
-                                    @csrf
-                                    <input type="hidden" name="loan_id" class="form-control"
-                                        value="{{ $loan->id }}">
-                                    <input type="hidden" name="loan_no" class="form-control"
-                                        value="{{ $loan->loan_no }}">
-                                    <input type="hidden" name="member_id" class="form-control"
-                                        value="{{ $loan->member_id }}">
-
-                                    <div class="form-group mb-5">
-                                        <div class="image-upload image-uploadx">
-                                            <div class="thumb thumbx">
-                                                <img alt="image" class="mr-3" id="preview"
-                                                    src="{{ asset('assets/uploads/defaults/photo.jpg') }}"
-                                                    width="200">
-                                                <div class="upload-file">
-                                                    <input type="file" name="photo" class="form-control file-upload"
-                                                        id="photo">
-                                                    <label for="photo" class="btn bg-secondary">upload</label>
-                                                    <span class="invalid-feedback"></span>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card shadow-sm border-0">
+                        <div
+                            class="card-header bg-white border-bottom pt-4 pb-3 d-flex justify-content-between align-items-center">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-file-alt text-primary mr-2"></i>Loan Documents
+                            </h6>
+                            <button type="button" class="btn btn-sm btn-theme" data-toggle="modal"
+                                data-target="#photoModel">
+                                <i class="fa fa-plus mr-2"></i>Upload Document
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                @if ($documents->count() > 0)
+                                    @foreach ($documents as $row)
+                                        <div class="col-md-6 col-lg-4 mb-3">
+                                            <div class="card border-0 shadow-sm">
+                                                <img class="card-img-top img-fluid rounded"
+                                                    style="height: 200px; object-fit: cover;"
+                                                    src="{{ asset('assets/uploads/loans/' . $row->photo) }}"
+                                                    alt="loan document">
+                                                <div class="card-body text-center">
+                                                    <a href="{{ asset('assets/uploads/loans/' . $row->photo) }}" download
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-download mr-2"></i>Download
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
+                                    @endforeach
+                                @else
+                                    <div class="col-md-12">
+                                        <div class="d-flex flex-column align-items-center py-4">
+                                            <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                            <span class="mt-3 text-muted">No Documents Uploaded</span>
+                                        </div>
                                     </div>
-
-
-                                    <div class="form-group">
-                                        <button type="button" class="btn btn-sm btn-secondary"
-                                            data-dismiss="modal">Cancel</button>
-                                        <button type="submit" class="btn btn-sm btn-theme" id="btn_photo">Upload
-                                            Photo</button>
-                                    </div>
-                                </form>
+                                @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="row">
-                @if ($documents->count() > 0)
-                    @foreach ($documents as $row)
-                        <div class="col-md-4">
-                            <div class="card">
-                                <img class="card-img-top img-fluid"
-                                    src="{{ asset('assets/uploads/loans/' . $row->photo) }}" alt="contract photo">
+    <div class="modal fade" id="photoModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h3 class="card-title mb-4">Upload Loan Document/Photo</h3>
+                    <form action="#" method="POST" id="photo_form">
+                        @csrf
+                        <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
+                        <input type="hidden" name="loan_no" class="form-control" value="{{ $loan->loan_no }}">
+                        <input type="hidden" name="member_id" class="form-control" value="{{ $loan->member_id }}">
+
+                        <div class="form-group mb-5">
+                            <div class="image-upload image-uploadx">
+                                <div class="thumb thumbx">
+                                    <img alt="image" class="mr-3" id="preview"
+                                        src="{{ asset('assets/uploads/defaults/photo.jpg') }}" width="200">
+                                    <div class="upload-file">
+                                        <input type="file" name="photo" class="form-control file-upload"
+                                            id="photo">
+                                        <label for="photo" class="btn bg-secondary">upload</label>
+                                        <span class="invalid-feedback"></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    @endforeach
-                @else
-                    <div class="col-md-12">
-                        <div class="d-flex flex-column align-items-center mt-5">
-                            <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                            <span class="mt-3">No Data</span>
+
+                        <div class="form-group">
+                            <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-sm btn-theme" id="btn_photo">Upload Photo</button>
                         </div>
-                    </div>
-                @endif
+                    </form>
+                </div>
             </div>
         </div>
     </div>
+    </div>
+    <!-- End Tab Content -->
 
     @php
         $defaultLoanPaymentAccId = getSystemInfo()->default_loan_repayment_account;
@@ -1243,7 +1348,8 @@
 
                         <div class="mb-3">
                             <label for="payment_date" class="form-label">Payment Date</label>
-                            <input type="date" class="form-control" name="payment_date" id="payment_date" required>
+                            <input type="date" class="form-control" name="payment_date" id="payment_date"
+                                required>
                             @error('payment_date')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -1459,14 +1565,14 @@
         });
 
         //download receipt
-        $(document).on('click','.printReceipt',function (event) {
+        $(document).on('click', '.printReceipt', function(event) {
             event.preventDefault()
             $.ajax({
-                url:"{{route('webmaster.loanpayment.receipt')}}",
+                url: "{{ route('webmaster.loanpayment.receipt') }}",
                 method: 'GET',
-                data:{
-                    date_due:$(this).data('duedate'),
-                    memberId:$(this).data('member'),
+                data: {
+                    date_due: $(this).data('duedate'),
+                    memberId: $(this).data('member'),
                 },
                 success: function(response) {
 

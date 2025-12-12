@@ -10,7 +10,6 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             background-color: #f8f9fa;
         }
-
         .card-header {
             border-bottom: none;
             background-color: transparent;
@@ -27,46 +26,19 @@
 @endsection
 @section('content')
     <div class="page-heading ">
-        <div class="az-dashboard-nav">
-            <nav class="nav">
-                <a class="nav-link active" data-toggle="tab" href="#dashboard">Dashboard</a>
-                <a class="nav-link" data-toggle="tab" href="#accounts" role="tab" aria-controls="accounts"
-                    aria-selected="false">Accounts</a>
-                <a class="nav-link" data-toggle="tab" href="#savings" role="tab" aria-controls="savings"
-                    aria-selected="false">Savings</a>
-                <a class="nav-link" data-toggle="tab"href="#loans" role="tab" aria-controls="loans"
-                    aria-selected="false">Loans</a>
-                <a class="nav-link" data-toggle="tab" href="#repayments" role='tab' aria-controls="repaymentschedule"
-                    aria-selected="false">Repayments</a>
-                <a class="nav-link" data-toggle="tab" href="#statements" role='tab' aria-controls="statements"
-                    aria-selected="false">Statements</a>
-                <a class="nav-link" data-toggle="tab" href="#information" role='tab' aria-controls="information"
-                    aria-selected="false">Information</a>
-                <a class="nav-link" data-toggle="tab" href="#information2" role='tab' aria-controls="information2"
-                    aria-selected="false">Individual Member Profile</a>
+        <div class="az-dashboard-nav" style="background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%); border-radius: 10px; padding: 15px 20px; margin-bottom: 20px; border-left: 5px solid #007bff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);">
+            <nav class="nav" style="flex: 1;">
+                <a class="nav-link active d-flex align-items-center" data-toggle="tab" href="#dashboard" style="color: #007bff; font-weight: 600; padding: 8px 15px; border-radius: 6px; margin-right: 10px; background-color: rgba(0, 123, 255, 0.1);"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#accounts" role="tab" aria-controls="accounts" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-university mr-2"></i>Accounts</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#savings" role="tab" aria-controls="savings" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-piggy-bank mr-2"></i>Savings</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab"href="#loans" role="tab" aria-controls="loans" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-file-contract mr-2"></i>Loans</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#repayments" role='tab' aria-controls="repaymentschedule" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-cash-register mr-2"></i>Repayments</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#statements" role='tab' aria-controls="statements" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-receipt mr-2"></i>Statements</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#information" role='tab' aria-controls="information" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; margin-right: 10px; transition: all 0.3s ease;"><i class="fas fa-info-circle mr-2"></i>Information</a>
+                <a class="nav-link d-flex align-items-center" data-toggle="tab" href="#information2" role='tab' aria-controls="information2" aria-selected="false" style="color: #495057; font-weight: 500; padding: 8px 15px; border-radius: 6px; transition: all 0.3s ease;"><i class="fas fa-id-card mr-2"></i>Member Profile</a>
             </nav>
-            <a class="btn btn-purple btn-sm float-right" href="{{ route('webmaster.member.create') }}">New Member</a>
-
+            <a class="btn btn-primary btn-sm" href="{{ route('webmaster.member.create') }}" style="white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);"><i class="fas fa-user-plus mr-2"></i>New Member</a>
         </div>
-        <div class="az-content-header d-block d-md-flex">
-            <div>
-                <h2 class="az-content-title tx-24 mg-b-5 mg-b-lg-8">Hi, welcome back!</h2>
-                {{-- <p class="mg-b-0">Your sales monitoring dashboard template.</p> --}}
-            </div>
-            <div class="az-dashboard-header-right">
-                <div>
-                    <label class="tx-13">Customer Ratings</label>
-                    <div class="az-star">
-                        <i class="typcn typcn-star active"></i>
-                        <i class="typcn typcn-star active"></i>
-                        <i class="typcn typcn-star active"></i>
-                        <i class="typcn typcn-star active"></i>
-                        <i class="typcn typcn-star"></i>
-                        <span>(12,775)</span>
-                    </div>
-                </div>
-            </div><!-- az-dashboard-header-right -->
-        </div><!-- az-content-header -->
     </div>
     <!-- Tab content -->
     <div class="tab-content" id="myTabContent">
@@ -80,8 +52,8 @@
                                 <div class="row">
                                     <div class="col-3 col-lg-3">
                                         <label class="az-content-label">Principal Loan Amount</label>
-                                        <h2 style="font-size:23px"><span>{{ $gs->currency_symbol }}</span>
-                                            {!! isset($loandata->principal_amount) ? formattedAmount($loandata->principal_amount) : 0 !!}</h2>
+                                        <h2 style="font-size:23px">
+                                            {!! isset($loandata->principal_amount) ? showAmount($loandata->principal_amount) : 0 !!}</h2>
                                         <div class="desc up">
                                             <i class="icon ion-md-stats"></i>
                                             <span><strong></strong></span>
@@ -91,7 +63,7 @@
                                     <div class="col-3 col-lg-3">
                                         <label class="az-content-label">Total Loan Fees</label>
                                         <h2 style="font-size:23px">
-                                            <span>{{ $gs->currency_symbol }}</span>{!! isset($loandata->fees_total) ? formattedAmount($loandata->fees_total) : 0 !!}
+                                           {!! isset($loandata->fees_total) ? showAmount($loandata->fees_total) : 0 !!}
                                         </h2>
                                         <div class="desc up">
                                             <i class="icon ion-md-stats"></i>
@@ -102,7 +74,7 @@
                                     <div class="col-3 col-lg-3">
                                         <label class="az-content-label">Total Deposits</label>
                                         <h2 style="font-size:23px">
-                                            <span>{{ $gs->currency_symbol }}</span>{!! isset($savingdata->deposit_amount) ? formattedAmount($savingdata->deposit_amount) : 0 !!}
+                                           {!! isset($savingdata->deposit_amount) ? showAmount($savingdata->deposit_amount) : 0 !!}
                                         </h2>
                                         <div class="desc up">
                                             <i class="icon ion-md-stats"></i>
@@ -112,8 +84,8 @@
                                     </div><!-- col -->
                                     <div class="col-3 col-lg-3">
                                         <label class="az-content-label">Total Savings</label>
-                                        <h2 style="font-size:23px"><span>{{ $gs->currency_symbol }}</span>
-                                            {!! isset($savingdata->total_savings) ? formattedAmount($savingdata->total_savings) : 0 !!}</h2>
+                                        <h2 style="font-size:23px">
+                                            {!! isset($savingdata->total_savings) ? showAmount($savingdata->total_savings) : 0 !!}</h2>
                                         <div class="desc up">
                                             <i class="icon ion-md-stats"></i>
                                             <span><strong></strong></span>
@@ -132,11 +104,11 @@
                                 <i class="fab fa-cc-visa"></i>
                                 <label class="az-content-label mg-b-0">Current Balance</label>
                                 <h1 class="balance-amount">
-                                    <span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($accountdata->current_balance) ? formattedAmount($accountdata->current_balance) : 0 !!}
+                                    {!! isset($accountdata->current_balance) ? showAmount($accountdata->current_balance) : 0 !!}
                                 </h1>
                                 <label class="az-content-label mg-b-0">Available Balance</label>
                                 <h1 class="balance-amount">
-                                    <span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($accountdata->available_balance) ? formattedAmount($accountdata->available_balance) : 0 !!}
+                                    {!! isset($accountdata->available_balance) ? showAmount($accountdata->available_balance) : 0 !!}
                                 </h1>
                                 <label class="az-content-label mg-b-2">Account Number</label>
                                 <div class="account-number">
@@ -162,35 +134,13 @@
                     </div>
                     <div class="col-lg-6 mg-t-20">
                         <div class="row row-sm">
-                            {{-- <div class="col-sm-6">
-                                <div class="card card-dashboard-finance">
-                                    <h6 class="card-title">Principal Loan Amount</h6>
-                                    <span class="peity-bar"
-                                        data-peity='{ "fill": ["#560bd0"], "height": 27, "width": 70 }'>7,5,9,10,1,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span> {!! isset($loandata->principal_amount) ? formattedAmount($loandata->principal_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">18.2%</span> higher vs previous
-                                        month</span>
-                                </div>
-                            </div> --}}
-                            {{-- <div class="col-sm-6 mg-t-20 mg-sm-t-0">
-                                <div class="card card-dashboard-finance">
-                                    <h6 class="card-title">Total Loan Fees</h6>
-                                    <span class="peity-bar"
-                                        data-peity='{ "fill": ["#007bff"], "height": 27, "width": 70 }'>10,4,4,7,5,9,10,3,4,4,7,5</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($loandata->fees_total) ? formattedAmount($loandata->fees_total) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-danger tx-bold">0.7%</span> higher vs previous
-                                        month</span>
-                                </div>
-                            </div> --}}
                             <div class="col-sm-6 mg-t-20">
                                 <div class="card card-dashboard-finance">
                                     <h6 class="card-title">Repayment Loan Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#00cccc"], "height": 27, "width": 70 }'>7,5,9,10,5,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>
-                                        {!! isset($loandata->loan_amount) ? formattedAmount($loandata->loan_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>
+                                        {!! isset($loandata->loan_amount) ? showAmount($loandata->loan_amount) : 0 !!}</h2>
                                 </div>
                             </div><!-- col -->
                             <div class="col-sm-6 mg-t-20">
@@ -198,45 +148,23 @@
                                     <h6 class="card-title">Loan Interest Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#f10075"], "height": 27, "width": 70 }'>1,4,4,7,5,10,4,7,5,9,10,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($loandata->interest_amount) ? formattedAmount($loandata->interest_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>{!! isset($loandata->interest_amount) ? showAmount($loandata->interest_amount) : 0 !!}</h2>
+                                   
                                 </div>
                             </div><!-- col -->
                         </div><!-- row -->
                     </div>
                     <div class="col-lg-6 mg-t-20">
                         <div class="row row-sm">
-                            {{-- <div class="col-sm-6">
-                                <div class="card card-dashboard-finance">
-                                    <h6 class="card-title">Total Deposits</h6>
-                                    <span class="peity-bar"
-                                        data-peity='{ "fill": ["#560bd0"], "height": 27, "width": 70 }'>7,5,9,10,1,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span> {!! isset($savingdata->deposit_amount) ? formattedAmount($savingdata->deposit_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">18.2%</span> higher vs previous
-                                        month</span>
-                                </div>
-                            </div> --}}
-                            {{-- <div class="col-sm-6 mg-t-20 mg-sm-t-0">
-                                <div class="card card-dashboard-finance">
-                                    <h6 class="card-title">Total Savings</h6>
-                                    <span class="peity-bar"
-                                        data-peity='{ "fill": ["#00cccc"], "height": 27, "width": 70 }'>7,5,9,10,5,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>
-                                        {!! isset($savingdata->total_savings) ? formattedAmount($savingdata->total_savings) : 0 !!}<small>.00</small></h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
-                                </div>
-                            </div> --}}
+          
                             <div class="col-sm-6 mg-t-20">
                                 <div class="card card-dashboard-finance">
                                     <h6 class="card-title">Investment Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#00cccc"], "height": 27, "width": 70 }'>7,5,9,10,5,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>
-                                        {!! isset($investmentdata->investment_amount) ? formattedAmount($investmentdata->investment_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>
+                                        {!! isset($investmentdata->investment_amount) ? showAmount($investmentdata->investment_amount) : 0 !!}</h2>
+                                   
                                 </div>
                             </div><!-- col -->
                             <div class="col-sm-6 mg-t-20">
@@ -244,9 +172,7 @@
                                     <h6 class="card-title">Investment Interest Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#f10075"], "height": 27, "width": 70 }'>1,4,4,7,5,10,4,7,5,9,10,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($investmentdata->interest_amount) ? formattedAmount($investmentdata->interest_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>{!! isset($investmentdata->interest_amount) ? showAmount($investmentdata->interest_amount) : 0 !!}</h2>
                                 </div>
                             </div><!-- col -->
                         </div><!-- row -->
@@ -260,7 +186,7 @@
                                     <h6 class="card-title">Repaid Loan Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#560bd0"], "height": 27, "width": 70 }'>7,5,9,10,1,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span> {!! isset($loandata->repaid_amount) ? formattedAmount($loandata->repaid_amount) : 0 !!}
+                                    <h2> {!! isset($loandata->repaid_amount) ? showAmount($loandata->repaid_amount) : 0 !!}
                                     </h2>
                                     @php
                                         $collectedPercentage =
@@ -268,8 +194,6 @@
                                                 ? round(($loandata->repaid_amount / $loandata->loan_amount) * 100, 2)
                                                 : 0;
                                     @endphp
-                                    <span class="tx-12"><span
-                                            class="tx-success tx-bold">{{ $collectedPercentage }}%</span>Paid</span>
                                 </div>
                             </div><!-- col -->
                             <div class="col-sm-3">
@@ -277,8 +201,8 @@
                                     <h6 class="card-title">Outstanding Loan Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#00cccc"], "height": 27, "width": 70 }'>7,5,9,10,5,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>
-                                        {!! isset($loandata->loan_amount) ? formattedAmount($loandata->loan_amount - $loandata->repaid_amount) : 0 !!}<small></small></h2>
+                                    <h2>
+                                        {!! isset($loandata->loan_amount) ? showAmount($loandata->loan_amount - $loandata->repaid_amount) : 0 !!}<small></small></h2>
                                     @php
                                         $loanBalance = $loandata->loan_amount - $loandata->repaid_amount;
                                         $balancePercentage =
@@ -286,8 +210,6 @@
                                                 ? round(($loanBalance / $loandata->loan_amount) * 100, 2)
                                                 : 100;
                                     @endphp
-                                    <span class="tx-12"><span
-                                            class="tx-danger tx-bold">{{ $balancePercentage }}%</span>Outstanding</span>
                                 </div>
                             </div><!-- col -->
                             <div class="col-sm-3">
@@ -295,10 +217,8 @@
                                     <h6 class="card-title">Penalty Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#00cccc"], "height": 27, "width": 70 }'>7,5,9,10,5,4,4,7,5,10,4,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>
-                                        {!! isset($loandata->penalty_amount) ? formattedAmount($loandata->penalty_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>
+                                        {!! isset($loandata->penalty_amount) ? showAmount($loandata->penalty_amount) : 0 !!}</h2>
                                 </div>
                             </div><!-- col -->
                             <div class="col-sm-3">
@@ -306,9 +226,7 @@
                                     <h6 class="card-title">Return On Investment Amount</h6>
                                     <span class="peity-bar"
                                         data-peity='{ "fill": ["#f10075"], "height": 27, "width": 70 }'>1,4,4,7,5,10,4,7,5,9,10,4</span>
-                                    <h2><span><small>{{ $gs->currency_symbol }}</small></span>{!! isset($investmentdata->roi_amount) ? formattedAmount($investmentdata->roi_amount) : 0 !!}</h2>
-                                    <span class="tx-12"><span class="tx-success tx-bold">0.7%</span> higher vs previous
-                                        month</span>
+                                    <h2>{!! isset($investmentdata->roi_amount) ? showAmount($investmentdata->roi_amount) : 0 !!}</h2>
                                 </div>
                             </div><!-- col -->
                         </div><!-- row -->
@@ -384,57 +302,70 @@
         <div class="tab-pane fade" id="accounts" role="tabpanel" aria-labelledby="accounts-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-body">
-                            @if ($accounts->count() > 0)
-                                <div class="card card-dashboard-table-six">
-                                    <h6 class="card-title">Saving Accounts</h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Account No</th>
-                                                    <th>Opening Balance</th>
-                                                    <th>Current Balance</th>
-                                                    <th>Available Balance</th>
-                                                    <th>Account Type</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($accounts as $row)
-                                                    @php  $i++;  @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        <td>{{ $row->account_no }}</td>
-                                                        <td>{!! showAmount($row->opening_balance) !!}</td>
-                                                        <td>{!! showAmount($row->current_balance) !!}</td>
-                                                        <td>{!! showAmount($row->available_balance) !!}</td>
-                                                        <td>{{ $row->accounttype->name }}</td>
-                                                        <td>
-                                                            @if ($row->account_status == 1)
-                                                                <div class="badge badge-success">ACTIVE</div>
-                                                            @endif
-                                                            @if ($row->account_status == 0)
-                                                                <div class="badge badge-warning">INACTIVE</div>
-                                                            @endif
-                                                        </td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
+                    @if ($accounts->count() > 0)
+                        <div class="card shadow-sm border-0">
+                                    <div class="card-header bg-white border-bottom pt-4 pb-3">
+                                        <h6 class="card-title mb-0 text-dark font-weight-600">
+                                            <i class="fas fa-university text-primary mr-2"></i>Saving Accounts
+                                        </h6>
                                     </div>
-                                </div>
-                            @else
-                                <div class="d-flex flex-column align-items-center mt-5">
-                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                    <span class="mt-3">No Accounts</span>
-                                </div>
-                            @endif
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Account No</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Opening Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Current Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Available Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Type</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @forelse ($accounts as $row)
+                                                @php  $i++;  @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ $row->account_no }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-dark font-weight-600">{!! showAmount($row->opening_balance) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-success font-weight-600">{!! showAmount($row->current_balance) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-info font-weight-600">{!! showAmount($row->available_balance) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">{{ $row->accounttype->name }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        @if ($row->account_status == 1)
+                                                            <span class="badge badge-success">ACTIVE</span>
+                                                        @else
+                                                            <span class="badge badge-warning">INACTIVE</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="7" class="text-center py-4 text-muted">
+                                                        <i class="fas fa-inbox mr-2"></i>No accounts found
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
                         </div>
-                    </div>
+                    @else
+                        <div class="d-flex flex-column align-items-center mt-5">
+                            <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                            <span class="mt-3">No Accounts</span>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -442,48 +373,62 @@
         <div class="tab-pane fade" id="savings" role="tabpanel" aria-labelledby="savings-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
-                        <div class="card-body">
-                            @if ($savings->count() > 0)
-                                <div class="card card-dashboard-table-six">
-                                    <h6 class="card-title">Savings</h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Account No</th>
-                                                    <th>Deposited Amount</th>
-                                                    <th>Previous Balance</th>
-                                                    <th>Current Balance</th>
-                                                    <th>Transaction Date</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($savings as $row)
-                                                    @php  $i++;  @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        <td>{{ optional($row->account)->account_no }}</td>
-                                                        <td>{!! showAmount($row->deposit_amount) !!}</td>
-                                                        <td>{!! showAmount($row->previous_balance) !!}</td>
-                                                        <td>{!! showAmount($row->current_balance) !!}</td>
-                                                        <td>{{ formatDate($row->created_at) }}</td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
+                    @if ($savings->count() > 0)
+                        <div class="card shadow-sm border-0">
+                                    <div class="card-header bg-white border-bottom pt-4 pb-3">
+                                        <h6 class="card-title mb-0 text-dark font-weight-600">
+                                            <i class="fas fa-piggy-bank text-primary mr-2"></i>Savings
+                                        </h6>
                                     </div>
-                                </div>
-                            @else
-                                <div class="d-flex flex-column align-items-center mt-5">
-                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                    <span class="mt-3">No Savings</span>
-                                </div>
-                            @endif
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Account No</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Deposit Amount</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Previous Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Current Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @forelse ($savings as $row)
+                                                @php  $i++;  @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ optional($row->account)->account_no }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-success font-weight-600">{!! showAmount($row->deposit_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-dark font-weight-600">{!! showAmount($row->previous_balance) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-info font-weight-600">{!! showAmount($row->current_balance) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <small class="text-muted">{{ formatDate($row->created_at) }}</small>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="6" class="text-center py-4 text-muted">
+                                                        <i class="fas fa-inbox mr-2"></i>No savings found
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
                         </div>
-                    </div>
+                    @else
+                        <div class="d-flex flex-column align-items-center mt-5">
+                            <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                            <span class="mt-3">No Savings</span>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -491,77 +436,94 @@
         <div class="tab-pane fade" id="loans" role="tabpanel" aria-labelledby="loans-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-file-contract text-primary mr-2"></i>Loans
+                            </h6>
+                        </div>
                         <div class="card-body">
                             @if ($loans->count() > 0)
-                                <div class="card card-dashboard-table-six">
-                                    <h6 class="card-title">Loans</h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Loan No</th>
-                                                    <th>Loan Type</th>
-                                                    <th>Loan Product</th>
-                                                    <th>Principal Amount</th>
-                                                    <th>Repayment Amount</th>
-                                                    <th>Fees Total</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($loans as $row)
-                                                    @php  $i++;  @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        <td>{{ $row->loan_no }}</td>
-                                                        <td>
+                                <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small" style="width: 5%">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Loan No</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Type</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Product</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Principal</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Repayment</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Fees</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @forelse ($loans as $row)
+                                                @php  $i++;  @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ $row->loan_no }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">
                                                             @if ($row->loan_type == 'individual')
-                                                                INDIVIDUAL LOAN
+                                                                Individual
+                                                            @else
+                                                                Group
                                                             @endif
-                                                            @if ($row->loan_type == 'group')
-                                                                GROUP LOAN
-                                                            @endif
-                                                        </td>
-                                                        <td>{{ optional(optional($row)->loanproduct)->name }}</td>
-                                                        <td>{!! showAmount($row->principal_amount) !!}</td>
-                                                        <td>{!! showAmount($row->repayment_amount) !!}</td>
-                                                        <td>{!! showAmount($row->fees_total) !!}</td>
-                                                        <td>
-                                                            @if ($row->status == 0)
-                                                                <div class="badge badge-warning">SUBMITTED FOR REVIEW</div>
-                                                            @elseif ($row->status == 1)
-                                                                <div class="badge badge-info">UNDER REVIEW</div>
-                                                            @elseif ($row->status == 2)
-                                                                <div class="badge badge-danger">REVIEWED</div>
-                                                            @elseif ($row->status == 3)
-                                                                <div class="badge badge-success">APPROVED</div>
-                                                            @elseif ($row->status == 4)
-                                                                <div class="badge badge-danger">REJECTED</div>
-                                                            @elseif ($row->status == 5)
-                                                                <div class="badge badge-success">DISBURSED</div>
-                                                            @elseif ($row->status == 6)
-                                                                <div class="badge badge-secondary">CANCELED</div>
-                                                            @elseif ($row->status == 9)
-                                                                <div class="badge badge-warning">WAITING FOR REVIEW</div>
-                                                            @endif
-                                                        </td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            @else
-                                <div class="d-flex flex-column align-items-center mt-5">
+                                                        </span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">{{ optional(optional($row)->loanproduct)->name ?? 'N/A' }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-dark font-weight-600">{!! showAmount($row->principal_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-info font-weight-600">{!! showAmount($row->repayment_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-warning font-weight-600">{!! showAmount($row->fees_total) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        @if ($row->status == 0)
+                                                            <span class="badge badge-warning">Submitted</span>
+                                                        @elseif ($row->status == 1)
+                                                            <span class="badge badge-info">Under Review</span>
+                                                        @elseif ($row->status == 2)
+                                                            <span class="badge badge-info">Reviewed</span>
+                                                        @elseif ($row->status == 3)
+                                                            <span class="badge badge-success">Approved</span>
+                                                        @elseif ($row->status == 4)
+                                                            <span class="badge badge-danger">Rejected</span>
+                                                        @elseif ($row->status == 5)
+                                                            <span class="badge badge-success">Disbursed</span>
+                                                        @elseif ($row->status == 6)
+                                                            <span class="badge badge-secondary">Canceled</span>
+                                                        @elseif ($row->status == 9)
+                                                            <span class="badge badge-warning">Waiting</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="8" class="text-center py-4 text-muted">
+                                                        <i class="fas fa-inbox mr-2"></i>No loans found
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                    @else
+                                    <div class="d-flex flex-column align-items-center mt-5">
                                     <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
                                     <span class="mt-3">No Loans</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
+                                    </div>
+                                    @endif
+                                    </div>
+                                    </div>
                 </div>
             </div>
         </div>
@@ -569,51 +531,70 @@
         <div class="tab-pane fade" id="repayments" role="tabpanel" aria-labelledby="repayments-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-cash-register text-primary mr-2"></i>Loan Payments
+                            </h6>
+                        </div>
                         <div class="card-body">
                             @if ($repayments->count() > 0)
-                                <div class="card card-dashboard-table-six">
-                                    <h6 class="card-title">Loan Payments</h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>Date</th>
-                                                    <th>Member</th>
-                                                    <th>Loan Amount</th>
-                                                    <th>Amount Received</th>
-                                                    <th>Remaining Balance</th>
-                                                    <th>Paid By</th>
-                                                    <th>Recieved By</th>
+                                <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Date</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Member</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Loan Amount</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Received</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Balance</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Paid By</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Received By</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @forelse ($repayments as $row)
+                                                @php $i++; @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom">
+                                                        <small class="text-muted">{{ dateFormat($row->date) }}</small>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ $row->member->fname }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-dark font-weight-600">{!! showAmount($row->loan_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-success font-weight-600">{!! showAmount($row->repaid_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        <span class="text-info font-weight-600">{!! showAmount($row->balance_amount) !!}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">{{ $row->paid_by }}</span>
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">{{ $row->staff->fname }}</span>
+                                                    </td>
                                                 </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($repayments as $row)
-                                                    @php $i++; @endphp
-                                                    <tr>
-                                                        <td>{{ dateFormat($row->date) }}</td>
-                                                        <td>{{ $row->member->fname }}</td>
-                                                        <td>{!! showAmount($row->loan_amount) !!}</td>
-                                                        <td>{!! showAmount($row->repaid_amount) !!}</td>
-                                                        <td>{!! showAmount($row->balance_amount) !!}</td>
-                                                        <td>{{ $row->paid_by }}</td>
-                                                        <td>{{ $row->staff->fname }}</td>
-
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="7" class="text-center py-4 text-muted">
+                                                        <i class="fas fa-inbox mr-2"></i>No repayments found
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                    @else
+                                    <div class="d-flex flex-column align-items-center mt-5">
+                                        <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                        <span class="mt-3">No Data</span>
                                     </div>
-                                </div>
-                            @else
-                                <div class="d-flex flex-column align-items-center mt-5">
-                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                    <span class="mt-3">No Data</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
+                                    @endif
+                                    </div>
+                                    </div>
                 </div>
             </div>
         </div>
@@ -621,63 +602,70 @@
         <div class="tab-pane fade" id="statements" role="tabpanel" aria-labelledby="statements-tab">
             <div class="row">
                 <div class="col-xl-12">
-                    <div class="card">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white border-bottom pt-4 pb-3">
+                            <h6 class="card-title mb-0 text-dark font-weight-600">
+                                <i class="fas fa-receipt text-primary mr-2"></i>Statements
+                            </h6>
+                        </div>
                         <div class="card-body">
                             @if ($statements->count() > 0)
-                                <div class="card card-dashboard-table-six">
-                                    <h6 class="card-title">Statements</h6>
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th>#</th>
-                                                    <th>Detail</th>
-                                                    <th>Amount</th>
-                                                    <th>Account No</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @php $i = 0; @endphp
-                                                @foreach ($statements as $row)
-                                                    @php  $i++;  @endphp
-                                                    <tr>
-                                                        <th scope="row">{{ $i }}</th>
-                                                        <td>{{ $row->detail }}</td>
-                                                        <td>
-                                                            @if ($row->status == 1)
-                                                                <span class="text-success">+
-                                                                    {!! showAmount($row->amount) !!}</span>
-                                                            @endif
-
-                                                            @if ($row->status == 0)
-                                                                <span class="text-danger">- {!! showAmount($row->amount) !!}</span>
-                                                            @endif
-                                                        </td>
-                                                        <td>
+                                <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr class="border-top">
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small" style="width: 5%">#</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Detail</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Amount</th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Account No</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $i = 0; @endphp
+                                            @forelse ($statements as $row)
+                                                @php  $i++;  @endphp
+                                                <tr class="align-middle">
+                                                    <td class="border-bottom font-weight-500">{{ $i }}</td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark font-weight-500">{{ $row->detail }}</span>
+                                                    </td>
+                                                    <td class="border-bottom text-right">
+                                                        @if ($row->status == 1)
+                                                            <span class="text-success font-weight-600">+ {!! showAmount($row->amount) !!}</span>
+                                                        @else
+                                                            <span class="text-danger font-weight-600">- {!! showAmount($row->amount) !!}</span>
+                                                        @endif
+                                                    </td>
+                                                    <td class="border-bottom">
+                                                        <span class="text-dark small">
                                                             @if ($row->account_id != null)
                                                                 {{ optional($row->account)->account_no }}
                                                             @else
                                                                 -
                                                             @endif
-                                                        </td>
-                                                    <tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="4" class="text-center py-4 text-muted">
+                                                        <i class="fas fa-inbox mr-2"></i>No statements found
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                    @else
+                                    <div class="d-flex flex-column align-items-center mt-5">
+                                        <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
+                                        <span class="mt-3">No Loans</span>
                                     </div>
-                                </div>
-                            @else
-                                <div class="d-flex flex-column align-items-center mt-5">
-                                    <img src="{{ asset('assets/uploads/defaults/nodata.png') }}" width="200">
-                                    <span class="mt-3">No Loans</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--information-->
+                                    @endif
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <!--information-->
         <div class="tab-pane fade" id="information" role="tabpanel" aria-labelledby="information-tab">
             <div class="row">
                 <div class="col-xl-12">
@@ -2361,6 +2349,7 @@
 
 
         </div>
+    </div>
     </div>
 @endsection
 
