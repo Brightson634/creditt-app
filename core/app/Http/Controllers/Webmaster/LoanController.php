@@ -111,6 +111,48 @@ class LoanController extends Controller
       return view('webmaster.loans.myloans', compact('page_title', 'loans'));
    }
 
+   /**
+    * Search Loan
+    *
+    * @param Request $request
+    * @return void
+    */
+   public function loanSearch(Request $request)
+   {
+      $search = $request->input('term');
+
+      if (!$search || strlen($search) < 3) {
+         return response()->json([]);
+      }
+
+      $loans = Loan::with(['member'])
+         ->where(function ($q) use ($search) {
+               $q->where('loan_no', 'LIKE', "%{$search}%")
+               ->orWhereHas('member', function ($q) use ($search) {
+                     $q->where('fname', 'LIKE', "%{$search}%")
+                     ->orWhere('lname', 'LIKE', "%{$search}%")
+                     ->orWhere('email', 'LIKE', "%{$search}%");
+               });
+         })
+         ->limit(20)
+         ->get();
+
+      $results = $loans->map(function ($loan) {
+         return [
+               'id'      => $loan->id,
+               'loan_no' => $loan->loan_no,
+               'member'  => $loan->member 
+                              ? $loan->member->fname.' '.$loan->member->lname 
+                              : null,
+               'phone' => $loan->member->telephone ?? '',
+               'email' => $loan->member->email ?? '',
+               'url'     => route('webmaster.loan.dashboard', $loan->loan_no),
+         ];
+      });
+
+      return response()->json($results);
+   }
+
    public function loanCreate()
    {
       // if (!Auth::guard('webmaster')->user()->can('add_loans')) {

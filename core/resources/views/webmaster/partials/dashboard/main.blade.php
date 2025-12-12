@@ -314,6 +314,9 @@
     <!-- form wizard-->
     <script src="{{ asset('assets/backend/dash/lib/jquery-steps/jquery.steps.min.js') }}"></script>
     <script src="{{ asset('assets/backend/dash/lib/parsleyjs/parsley.min.js') }}"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
 
     <script>
         $(function() {
@@ -419,6 +422,39 @@
                 $(target).addClass('active');
                 $(target).siblings().removeClass('active');
             })
+            //search
+            if ($('#search_loan').length) {
+                $('#search_loan').autocomplete({
+                    delay: 300,
+                    minLength: 3,
+                    source: function(request, response) {
+                        $.getJSON(
+                            `{{ route('webmaster.loan.search') }}`, 
+                            {
+                                term: request.term
+                            },
+                            response
+                        );
+                    },
+                    select: function(event, ui) {
+                        if (ui.item.url) {
+                            window.location.href = ui.item.url;
+                        }
+                    }
+                }).autocomplete('instance')._renderItem = function(ul, item) {
+
+                    let html = `
+                    <div>
+                        <strong>${item.member}</strong> (${item.email})<br>
+                        Loan No: ${item.loan_no}<br>
+                        Phone: ${item.phone}
+                    </div>
+                `;
+
+                    return $('<li>').append(html).appendTo(ul);
+                };
+            }
+
         });
     </script>
 

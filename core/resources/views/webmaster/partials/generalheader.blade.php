@@ -27,7 +27,7 @@
             </div><!-- media-body -->
         </div><!-- media -->
         @can('add_loan_repayment')
-        <a href="{{ route('webmaster.loanpayment.create') }}" class="btn btn-purple">Make Payments</a>
+        <a href="{{ route('webmaster.calendar.view') }}" class="btn btn-purple">Make Payments</a>
         @endcan
     </div>
 </div><!-- az-dashboard-one-title -->
