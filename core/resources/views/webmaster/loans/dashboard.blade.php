@@ -155,7 +155,21 @@
                             </div><!-- col -->
                             <div class="col-6 col-lg-3 mg-t-20 mg-lg-t-0">
                                 <label class="az-content-label">Repayment Amount</label>
-                                <h2><span>{!! showAmount($loan->repayment_amount ?? 0) !!}</span></h2>
+                                <h2 class="mb-0">
+                                    <small>
+                                        @php
+                                            $repayment = $loan->repayment_amount ?? 0;
+                                        @endphp
+
+                                        @if ($repayment <= 0)
+                                            <span class="text-success d-flex align-items-center gap-1">
+                                                Cleared <i class="fa fa-check-circle"></i>
+                                            </span>
+                                        @else
+                                            <span>{!! showAmount($repayment) !!}</span>
+                                        @endif
+                                    </small>
+                                </h2>
                                 <div class="desc down">
                                     <i class="icon ion-md-stats"></i>
                                     {{-- <span><strong>0.51%</strong> (30 days)</span> --}}
@@ -171,6 +185,9 @@
                                             $loan->repaid_amount != 0
                                                 ? round(($loan->repaid_amount / $loan->principal_amount) * 100, 2)
                                                 : 0;
+                                        if ($collectedPercentage > 100) {
+                                            $collectedPercentage = 100;
+                                        }
                                     @endphp
                                     <span><strong>{{ $collectedPercentage }}%</strong> (Paid)</span>
                                 </div>
@@ -300,28 +317,28 @@
                                     @endif
 
                                     <!-- <button type="button" class="btn btn-xs btn-warning" data-toggle="modal" data-target="#discardModel"> <i class="fa fa-trash"></i> Discard </button>
-                                                                                                                       <div class="modal fade" id="discardModel" tabindex="-1" role="dialog" aria-hidden="true">
-                                                                                                                          <div class="modal-dialog modal-dialog-centered" role="document">
-                                                                                                                          <div class="modal-content">
-                                                                                                                             <div class="modal-body">
-                                                                                                                                <h4 class="card-title mb-4"> Discard Loan </h4>
-                                                                                                                                <form action="#" method="POST" id="discard_form">
-                                                                                                                                  @csrf
-                                                                                                                                  <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
-                                                                                                                                  <div class="form-group mb-3">
-                                                                                                                                        <label for="expense_item">Specify the reason(s) for discarding loan</label>
-                                                                                                                                        <textarea name="borrower_statment" class="form-control" id="borrower_statment" rows="6"></textarea>
-                                                                                                                                        <span class="invalid-feedback"></span>
-                                                                                                                                    </div>
-                                                                                                                                    <div class="form-group">
-                                                                                                                                       <button type="button" class="btn btn-sm btn-dark" data-dismiss="modal">Cancel</button>
-                                                                                                                                       <button type="submit" class="btn btn-sm btn-info" id="btn_payment">Discard Loan</button>
-                                                                                                                                    </div>
-                                                                                                                                </form>
-                                                                                                                             </div>
-                                                                                                                          </div>
-                                                                                                                       </div>
-                                                                                                                    </div> -->
+                                                                                                                                                                   <div class="modal fade" id="discardModel" tabindex="-1" role="dialog" aria-hidden="true">
+                                                                                                                                                                      <div class="modal-dialog modal-dialog-centered" role="document">
+                                                                                                                                                                      <div class="modal-content">
+                                                                                                                                                                         <div class="modal-body">
+                                                                                                                                                                            <h4 class="card-title mb-4"> Discard Loan </h4>
+                                                                                                                                                                            <form action="#" method="POST" id="discard_form">
+                                                                                                                                                                              @csrf
+                                                                                                                                                                              <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
+                                                                                                                                                                              <div class="form-group mb-3">
+                                                                                                                                                                                    <label for="expense_item">Specify the reason(s) for discarding loan</label>
+                                                                                                                                                                                    <textarea name="borrower_statment" class="form-control" id="borrower_statment" rows="6"></textarea>
+                                                                                                                                                                                    <span class="invalid-feedback"></span>
+                                                                                                                                                                                </div>
+                                                                                                                                                                                <div class="form-group">
+                                                                                                                                                                                   <button type="button" class="btn btn-sm btn-dark" data-dismiss="modal">Cancel</button>
+                                                                                                                                                                                   <button type="submit" class="btn btn-sm btn-info" id="btn_payment">Discard Loan</button>
+                                                                                                                                                                                </div>
+                                                                                                                                                                            </form>
+                                                                                                                                                                         </div>
+                                                                                                                                                                      </div>
+                                                                                                                                                                   </div>
+                                                                                                                                                                </div> -->
 
 
                                 </div>
@@ -393,8 +410,7 @@
                             <p class="invoice-info-row"><span>Release
                                     Date:</span><span>{{ dateFormat($loan->disbursement_date ?? $loan->maturity_date) }}</span>
                             </p>
-                            <p class="invoice-info-row"><span>Repayment
-                                    Date:</span><span>{{ dateFormat($loan->repayment_date) }}</span></p>
+
                             <p class="invoice-info-row"><span>Loan End
                                     Date:</span><span>{{ dateFormat($loan->end_date) }}</span></p>
                             <p class="invoice-info-row"><span>Loan Status:</span>
@@ -1104,25 +1120,27 @@
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <table class="table table-hover mb-0">
+                                    <table class="table table-hover mb-0 repaymentTable">
                                         <thead class="bg-light">
                                             <tr class="border-top">
                                                 <th class="border-0 text-muted font-weight-600 text-uppercase small"
                                                     style="width: 5%">#</th>
-                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Due
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Due
                                                     Date</th>
                                                 <th
                                                     class="border-0 text-muted font-weight-600 text-uppercase small text-right">
-                                                    Amount Due</th>
+                                                    Amount Due(including fees)</th>
                                                 <th
                                                     class="border-0 text-muted font-weight-600 text-uppercase small text-right">
                                                     Repaid Amount</th>
                                                 <th
                                                     class="border-0 text-muted font-weight-600 text-uppercase small text-right">
                                                     Balance</th>
-                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Paid
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small text-right">Paid
                                                     On</th>
                                                 <th class="border-0 text-muted font-weight-600 text-uppercase small">Status
+                                                </th>
+                                                <th class="border-0 text-muted font-weight-600 text-uppercase small">Action
                                                 </th>
                                             </tr>
                                         </thead>
@@ -1136,15 +1154,15 @@
                                                     </td>
                                                     <td class="border-bottom text-right">
                                                         <span
-                                                            class="text-dark font-weight-600">{!! showAmount($row->amount_due) !!}</span>
+                                                            class="text-dark font-weight-600">{!! showAmount($row->amount_due + $per_fees) !!}</span>
                                                     </td>
                                                     <td class="border-bottom text-right">
                                                         <span
                                                             class="text-success font-weight-600">{!! showAmount($row->amount_paid) !!}</span>
                                                     </td>
                                                     <td class="border-bottom text-right">
-                                                        <span
-                                                            class="text-warning font-weight-600">{!! showAmount($row->balance_amount) !!}</span>
+                                                        <span class="text-warning font-weight-600">
+                                                            {!! showAmount(max(0, $row->balance_amount)) !!}</span>
                                                     </td>
                                                     <td class="border-bottom">
                                                         <span
@@ -1158,6 +1176,16 @@
                                                         @else
                                                             <span class="badge badge-secondary">Unknown</span>
                                                         @endif
+                                                    </td>
+                                                    <td class="border-bottom text-center">
+                                                        <div
+                                                            style="display: flex; gap: 5px; justify-content: center; align-items: center;">
+                                                            <a data-href="{{ route('webmaster.loanpayment.edit', $row->id) }}"
+                                                                class="btn btn-outline-primary btn-sm editPayment"
+                                                                title="Edit Payment">
+                                                                <i class="fas fa-pen"></i>
+                                                            </a>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -1250,42 +1278,43 @@
             </div>
         </div>
 
-    <div class="modal fade" id="photoModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <h3 class="card-title mb-4">Upload Loan Document/Photo</h3>
-                    <form action="#" method="POST" id="photo_form">
-                        @csrf
-                        <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
-                        <input type="hidden" name="loan_no" class="form-control" value="{{ $loan->loan_no }}">
-                        <input type="hidden" name="member_id" class="form-control" value="{{ $loan->member_id }}">
+        <div class="modal fade" id="photoModel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <h3 class="card-title mb-4">Upload Loan Document/Photo</h3>
+                        <form action="#" method="POST" id="photo_form">
+                            @csrf
+                            <input type="hidden" name="loan_id" class="form-control" value="{{ $loan->id }}">
+                            <input type="hidden" name="loan_no" class="form-control" value="{{ $loan->loan_no }}">
+                            <input type="hidden" name="member_id" class="form-control" value="{{ $loan->member_id }}">
 
-                        <div class="form-group mb-5">
-                            <div class="image-upload image-uploadx">
-                                <div class="thumb thumbx">
-                                    <img alt="image" class="mr-3" id="preview"
-                                        src="{{ asset('assets/uploads/defaults/photo.jpg') }}" width="200">
-                                    <div class="upload-file">
-                                        <input type="file" name="photo" class="form-control file-upload"
-                                            id="photo">
-                                        <label for="photo" class="btn bg-secondary">upload</label>
-                                        <span class="invalid-feedback"></span>
+                            <div class="form-group mb-5">
+                                <div class="image-upload image-uploadx">
+                                    <div class="thumb thumbx">
+                                        <img alt="image" class="mr-3" id="preview"
+                                            src="{{ asset('assets/uploads/defaults/photo.jpg') }}" width="200">
+                                        <div class="upload-file">
+                                            <input type="file" name="photo" class="form-control file-upload"
+                                                id="photo">
+                                            <label for="photo" class="btn bg-secondary">upload</label>
+                                            <span class="invalid-feedback"></span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="form-group">
-                            <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-sm btn-theme" id="btn_photo">Upload Photo</button>
-                        </div>
-                    </form>
+                            <div class="form-group">
+                                <button type="button" class="btn btn-sm btn-secondary"
+                                    data-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-sm btn-theme" id="btn_photo">Upload Photo</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
     <!-- End Tab Content -->
 
@@ -1507,6 +1536,9 @@
             </div>
         </div>
     </div><!-- modal-dialog -->
+    <div class='edit_div'>
+
+    </div>
 
 @endsection
 
@@ -2066,7 +2098,11 @@
 
             const loanInfo = () => {
                 const loanPaid = loanData.repaid_amount;
-                const loanRemaining = loanData.repayment_amount - loanPaid;
+                let loanRemaining = loanData.repayment_amount - loanPaid;
+
+                if (loanRemaining < 0) {
+                    loanRemaining = 0;
+                }
                 const loanPenalty = loanData.penalty_amount;
                 const loanFees = loanData.fees_total;
                 // Custom titles for the x-axis
@@ -2278,6 +2314,66 @@
     </script>
     <script>
         $(document).ready(function() {
+            $('.repaymentTable').DataTable({
+                pageLength: 10,
+                responsive: true,
+                ordering: true,
+                searching: true,
+                info: true,
+                order: [
+                    [3, 'desc']
+                ], // Due Date
+
+                dom: 'Bfrtip', // 🔑 Buttons placement
+
+                buttons: [{
+                        extend: 'excelHtml5',
+                        text: '<i class="fas fa-file-excel"></i> Excel',
+                        className: 'btn btn-success btn-sm',
+                        exportOptions: {
+                            columns: ':not(:last-child)' 
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: '<i class="fas fa-file-csv"></i> CSV',
+                        className: 'btn btn-info btn-sm',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fas fa-file-pdf"></i> PDF',
+                        className: 'btn btn-danger btn-sm',
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fas fa-print"></i> Print',
+                        className: 'btn btn-secondary btn-sm',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    }
+                ],
+
+                columnDefs: [{
+                        orderable: false,
+                        targets: [-1]
+                    } // Action column
+                ],
+
+                language: {
+                    search: "Search repayments:",
+                    emptyTable: "No repayments available",
+                    info: "Showing _START_ to _END_ of _TOTAL_ repayments"
+                }
+            });
             $('#repaymentModalView').on('shown.bs.modal', function() {
                 $('#loan_account_confirm').select2({
                     dropdownParent: $('#repaymentModalView')
@@ -2302,7 +2398,7 @@
 
                 if (amountPaid > 0) {
                     if (is_verified == 1) {
-                        toastr.info('Payment already verified');
+                        toastr.info('Payment already made');
                         $('.confirmPayment').css('display', 'none');
                     }
                     var imagePath = `{{ asset('${proofOfPayment}') }}`
@@ -2462,6 +2558,67 @@
                     },
                     error: function() {
                         toastr.error('Failed to load report for printing.');
+                    }
+                });
+            });
+
+            // Load repayment edit form into modal
+            $(document).on('click', '.editPayment', function(event) {
+                event.preventDefault();
+                const url = $(this).data('href');
+                const $container = $('.edit_div');
+                $container.load(url, function(response, status) {
+                    if (status === 'error') {
+                        toastr.error('Unexpected error')
+                        return;
+                    }
+
+                    $('#editRepaymentModal').modal('show');
+                });
+            });
+            // Handle submission of the loan repayment
+            $(document).on('submit', '#repaymentEditForm', function(e) {
+                e.preventDefault();
+                const $form = $(this);
+                const $submitBtn = $form.find('button[type="submit"]');
+                const formData = new FormData(this);
+
+                // Disable button and show spinner
+                $submitBtn.prop('disabled', true).html(
+                    '<i class="fas fa-spinner fa-spin"></i> Updating...');
+                $.ajax({
+                    url: $form.attr('action'),
+                    method: $form.attr('method'),
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message || 'Payment updated successfully!');
+                            window.location.reload();
+                            // Close modal
+                            $('#editRepaymentModal').modal('hide');
+                        } else {
+                            toastr.error(response.message || 'Failed to update payment.');
+                        }
+                    },
+                    error: function(xhr) {
+                        if (xhr.responseJSON && xhr.responseJSON.errors) {
+                            let errors = xhr.responseJSON.errors;
+                            let msg = '';
+                            $.each(errors, function(key, val) {
+                                msg += val[0] + '<br>';
+                            });
+                            toastr.error(msg);
+                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                            toastr.error(xhr.responseJSON.message);
+                        } else {
+                            toastr.error('Something went wrong. Please try again.');
+                        }
+                    },
+                    complete: function() {
+                        // Re-enable the button
+                        $submitBtn.prop('disabled', false).html('Update Payment');
                     }
                 });
             });

@@ -156,13 +156,13 @@
                                                             @endif
                                                         </td>
                                                         <!--  <td>
-                                                                                                                    @if ($row->loan_type == 'individual')
+                                                                                                                        @if ($row->loan_type == 'individual')
     INDIVIDUAL LOAN
     @endif
-                                                                                                                                                                                        @if ($row->loan_type == 'group')
+                                                                                                                                                                                            @if ($row->loan_type == 'group')
     GROUP LOAN
     @endif
-                                                                                                                </td> -->
+                                                                                                                    </td> -->
                                                         <td>{{ $row->loanproduct->name }}</td>
                                                         <td>{!! showAmount($row->principal_amount) !!}</td>
                                                         <td>{!! showAmount($row->repayment_amount) !!}</td>
@@ -320,7 +320,20 @@
 
                                             <td>{{ optional($row->loanproduct)->name }}</td>
                                             <td>{!! showAmount($row->principal_amount) !!}</td>
-                                            <td>{!! showAmount($row->repayment_amount) !!}</td>
+                                            <td>
+                                                @if ($row->repayment_amount < 0)
+                                                    <span class="badge badge-success">
+                                                        Cleared
+                                                    </span>
+                                                @elseif ($row->repayment_amount == 0)
+                                                    <span class="text-muted">
+                                                        —
+                                                    </span>
+                                                @else
+                                                    {!! showAmount($row->repayment_amount) !!}
+                                                @endif
+                                            </td>
+
                                             <td>{!! showAmount($row->fees_total) !!}</td>
                                             <td>
                                                 <a href="{{ route('webmaster.loan.printpdf', $row->loan_no) }}"
@@ -385,13 +398,13 @@
                                                             @endif
                                                         </td>
                                                         <!--  <td>
-                                                                                                         @if ($row->loan_type == 'individual')
+                                                                                                             @if ($row->loan_type == 'individual')
     INDIVIDUAL LOAN
     @endif
-                                                                                                                                                                                                @if ($row->loan_type == 'group')
+                                                                                                                                                                                                    @if ($row->loan_type == 'group')
     GROUP LOAN
     @endif
-                                                                                                      </td> -->
+                                                                                                          </td> -->
                                                         <td>{{ $row->loanproduct->name }}</td>
                                                         <td>{!! showAmount($row->principal_amount) !!}</td>
                                                         <td>{!! showAmount($row->repayment_amount) !!}</td>
@@ -475,13 +488,13 @@
                                                             @endif
                                                         </td>
                                                         <!--  <td>
-                                                                                                         @if ($row->loan_type == 'individual')
+                                                                                                             @if ($row->loan_type == 'individual')
     INDIVIDUAL LOAN
     @endif
-                                                                                                                                                                                                @if ($row->loan_type == 'group')
+                                                                                                                                                                                                    @if ($row->loan_type == 'group')
     GROUP LOAN
     @endif
-                                                                                                      </td> -->
+                                                                                                          </td> -->
                                                         <td>{{ $row->loanproduct->name }}</td>
                                                         <td>{!! showAmount($row->principal_amount) !!}</td>
                                                         <td>{!! showAmount($row->repayment_amount) !!}</td>

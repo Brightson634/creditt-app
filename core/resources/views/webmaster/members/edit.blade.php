@@ -52,10 +52,10 @@
                                     <div class="col-md-2">
                                         <div class="form-group">
                                             @php
-                                                $titles = ['Mr', 'Mrs', 'Miss', 'Dr', 'Eng', 'Rev', 'Hon'];
+                                                $titles = person_titles();
                                             @endphp
                                             <label for="title" class="form-label">Title</label>
-                                            <select class="form-control" name="title" id="title">
+                                            <select class="form-control select2" name="title" id="title">
                                                 <option value="">Select title</option>
                                                 @foreach ($titles as $title)
                                                     <option value="{{ $title }}"

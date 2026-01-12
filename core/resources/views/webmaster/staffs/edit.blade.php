@@ -123,12 +123,12 @@
                             </div>
                             <div class="col-md-2">
                                 @php
-                                    $titles = ['Mr', 'Mrs', 'Miss', 'Dr', 'Eng', 'Rev', 'Hon'];
+                                    $titles = person_titles();
                                 @endphp
                                 <div class="form-group">
                                     <label for="title" class="form-label">Title</label>
-                                    <select class="form-control" name="title" id="title">
-                                        <option value="">select title</option>
+                                    <select class="form-control select2" name="title" id="title">
+                                        <option value="">Select title</option>
                                         @foreach ($titles as $title)
                                             <option value="{{ $title }}"
                                                 @if ($staffMember->title == $title) selected @endif>

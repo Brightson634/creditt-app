@@ -1743,3 +1743,49 @@ function calculateTotalPeriodicFees(array $feeIds, $principalAmount)
 
     return $total;
 }
+
+if (! function_exists('person_titles')) {
+    function person_titles(): array
+    {
+        return [
+            // Common
+            'Mr'    => 'Mr',
+            'Mrs'   => 'Mrs',
+            'Miss'  => 'Miss',
+            'Ms'    => 'Ms',
+
+            // Academic
+            'Dr'    => 'Dr',
+            'Prof'  => 'Prof',
+
+            // Professional
+            'Eng'   => 'Eng',
+            'Arch'  => 'Arch',
+            'QS'    => 'QS',
+            'CPA'   => 'CPA',
+
+            // Medical
+            'Pharm' => 'Pharm',
+            'Dent'  => 'Dent',
+
+            // Legal
+            'Adv'   => 'Adv',
+
+            // Religious
+            'Rev'   => 'Rev',
+            'Pastor'=> 'Pastor',
+            'Bishop'=> 'Bishop',
+            'Apostle'=> 'Apostle',
+            'Evangelist' => 'Evangelist',
+
+            // Government / Honorary
+            'Hon'   => 'Hon',
+            'H.E.'  => 'H.E.',
+            'Rt. Hon' => 'Rt. Hon',
+
+            // Traditional / Formal
+            'Sir'   => 'Sir',
+            'Lady'  => 'Lady',
+        ];
+    }
+}

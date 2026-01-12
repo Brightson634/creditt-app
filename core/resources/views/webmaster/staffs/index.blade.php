@@ -1,5 +1,6 @@
 @php
  $userLimitReached = isUserNumberLimitExceeded();
+ $titles = person_titles();
 @endphp
 @extends('webmaster.partials.dashboard.main')
 @section('title')

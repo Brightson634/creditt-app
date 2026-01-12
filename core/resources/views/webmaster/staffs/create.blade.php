@@ -120,15 +120,14 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label for="title" class="form-label">Title</label>
-                                    <select class="form-control" name="title" id="title">
-                                        <option value="">select title</option>
-                                        <option value="Mr">Mr</option>
-                                        <option value="Mrs">Mrs</option>
-                                        <option value="Miss">Miss</option>
-                                        <option value="Dr">Dr</option>
-                                        <option value="Eng">Eng</option>
-                                        <option value="Rev">Rev</option>
-                                        <option value="Hon">Hon</option>
+                                    @php
+                                        $titles = person_titles();
+                                    @endphp
+                                    <select class="form-control select2" name="title" id="title">
+                                        <option value="">Select title</option>
+                                        @foreach ($titles as $value => $label)
+                                            <option value="{{ $value }}">{{ $label }}</option>
+                                        @endforeach
                                     </select>
                                     <span class="invalid-feedback"></span>
                                 </div>
@@ -209,8 +208,9 @@
                                     <select class="form-control" name="role" id="role">
                                         <option value="">Accord Role</option>
                                         @foreach ($roles as $role)
-                                            @if(!$role->is_default)
-                                            <option value="{{ $role->id }}">{{ strip_hash_number($role->name) }}</option>
+                                            @if (!$role->is_default)
+                                                <option value="{{ $role->id }}">{{ strip_hash_number($role->name) }}
+                                                </option>
                                             @endif
                                         @endforeach
                                     </select>

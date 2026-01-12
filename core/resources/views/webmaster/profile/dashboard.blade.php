@@ -580,9 +580,9 @@
                                     <td><span class="bg-success"></span></td>
                                     <td>TID-{{ ucwords(strtolower($item->id)) }}-{{ ucwords(strtolower($item->updated_at)) }}
                                     </td>
-                                    <td>{{ ucwords(strtolower($item->member->fname)) }}</td>
+                                    <td>{{ ucwords(strtolower(optional($item->member)->fname)) }}</td>
                                     <td>{{(number_format($item->amount_paid))}}</td>
-                                    <td>{{number_format($item->loan->disbursment_amount - $item->amount_paid)}}</td>
+                                    <td>{{number_format(optional($item->loan)->disbursment_amount - $item->amount_paid)}}</td>
                                     @if ($item->payment_status === 'partial')
                                         <td><button
                                                 class="badge badge-pill badge-warning">Partial</button>
@@ -592,7 +592,7 @@
                                                 class="badge badge-pill badge-success">Full</button>
                                         </td>
                                     @endif
-                                    <td>{{ ucwords(strtolower($item->staff->fname)) }}</td>
+                                    <td>{{ ucwords(strtolower(optional($item->staff)->fname)) }}</td>
                                     <td>{{ $item->updated_at }}</td>
                                 </tr>
                             @endforeach

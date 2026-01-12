@@ -1,3 +1,6 @@
+@php
+    $titles = person_titles();
+@endphp
 @extends('webmaster.partials.dashboard.main')
 @section('title')
     {{ $page_title }}
@@ -63,15 +66,11 @@
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label for="title" class="form-label">Title</label>
-                                                <select class="form-control" name="title" id="title">
+                                                <select class="form-control select2" name="title" id="title">
                                                     <option value="">select title</option>
-                                                    <option value="Mr">Mr</option>
-                                                    <option value="Mrs">Mrs</option>
-                                                    <option value="Miss">Miss</option>
-                                                    <option value="Dr">Dr</option>
-                                                    <option value="Eng">Eng</option>
-                                                    <option value="Rev">Rev</option>
-                                                    <option value="Hon">Hon</option>
+                                                    @foreach ($titles as $value => $label)
+                                                        <option value="{{ $value }}">{{ $label }}</option>
+                                                    @endforeach
                                                 </select>
                                                 <span class="invalid-feedback"></span>
                                             </div>
@@ -295,8 +294,10 @@
                                                         </a>
                                                     @endcan
                                                     @can('delete_members')
-                                                        <a class="dropdown-item" href="#" data_id='{{ $row->id }}' id="deleMember"
-                                                            class="btn btn-xs text-danger"> <i class="fas fa-trash"></i> Delete
+                                                        <a class="dropdown-item" href="#"
+                                                            data_id='{{ $row->id }}' id="deleMember"
+                                                            class="btn btn-xs text-danger"> <i class="fas fa-trash"></i>
+                                                            Delete
                                                         </a>
                                                     @endcan
                                                 </div>

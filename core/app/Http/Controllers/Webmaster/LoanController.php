@@ -207,171 +207,19 @@ class LoanController extends Controller
       return response()->json(['fees_total' => $feesTotal]);
    }
 
-   // public function loanStore(Request $request)
-   // {
-   //    return response()->json($request);
-   //    $rules = [
-   //      'loan_type'              => 'required',
-   //      'loanproduct_id'         => 'required',
-   //      'principal_amount'       => 'required',
-   //      'loan_period'            => 'required',
-   //      'fees_id'                => 'required',
-   //      'payment_mode'           => 'required',
-   //    ];
-
-   //    $messages = [
-   //       'loan_type.required'             => 'The loan type are required.',
-   //       'loanproduct_id.required'        => 'The loan product are required',
-   //       'principal_amount.required'      => 'The principal amount is required',
-   //       'loan_period.required'           => 'The  period is required',
-   //       'fees_id.required'               => 'The  fees is required',
-   //       'payment_mode.required'          => 'The  payment mode is required'
-   //    ];
-
-   //    if ($request->loan_type == 'member') {
-   //       $rules += [
-   //          'member_id'        => 'required',
-   //       ];
-
-   //       $messages += [
-   //          'member_id.required'    => 'The member is required'
-   //       ];
-   //    }
-
-   //    if ($request->loan_type == 'group') {
-   //       $rules += [
-   //          'group_id'        => 'required',
-   //       ];
-
-   //       $messages += [
-   //          'group_id.required'    => 'The group is required'
-   //       ];
-   //    }
-
-   //    if ($request->payment_mode == 'cash') {
-   //       $rules += [
-   //          'cash_amount'        => 'required',
-   //       ];
-
-   //       $messages += [
-   //          'cash_amount.required'    => 'The cash amount required'
-   //       ];
-   //    }
-
-   //    if ($request->payment_mode == 'savings') {
-   //       $rules += [
-   //          'account_id'        => 'required',
-   //       ];
-
-   //       $messages += [
-   //          'account_id.required'    => 'The savings account is required'
-   //       ];
-   //    }
-
-   //    $validator = Validator::make($request->all(), $rules, $messages);
-   //    if ($validator->fails()) {
-   //       return response()->json([
-   //          'status' => 400,
-   //          'message' => $validator->errors()
-   //       ]);
-   //    }
-
-   //    $loan = new Loan();
-   //    $loan->loan_no                = $request->loan_no;
-   //    $loan->loan_type              = $request->loan_type;
-   //    $loan->member_id = ($request->loan_type == 'individual') ? $request->member_id : $request->group_id;
-   //    $loan->principal_amount       = $request->principal_amount;
-   //    $loan->loanproduct_id         = $request->loanproduct_id;
-   //    $loan->loan_period            = $request->loan_period;
-   //    $loan->interest_amount        = $request->interest_amount;
-   //    $loan->repayment_amount       = $request->repayment_amount;
-   //    $loan->balance_amount       = $request->balance_amount;
-   //    $loan->end_date               = $request->end_date;
-   //    $loan->fees_id                = implode(',', $request->fees_id);
-   //    $loan->fees_total             = $request->fees_total;
-   //    $loan->payment_mode           = $request->payment_mode;
-   //    $loan->cash_amount = ($request->payment_mode == 'cash') ? $request->cash_amount : 0;
-   //    $loan->account_id = ($request->payment_mode == 'savings') ? $request->account_id : NULL;
-   //    $loan->loan_principal = ($request->payment_mode == 'loan') ? $request->loan_principal : 0;
-   //    $loan->staff_id  = webmaster()->id;
-   //    $loan->status  = 0;
-   //    $loan->save();
-
-   //    $filteredFees = array_filter($request->fees_id, function($value) {
-   //    return !is_null($value);
-   //    });
-   //    if(!empty($filteredFees)){
-   //      foreach ($filteredFees as $feeId) {
-   //          $fee = Fee::find($feeId);
-   //          $statement = new Statement();
-   //          $statement->member_id = $request->member_id;
-   //          $statement->account_id   = ($request->payment_mode == 'savings') ? $request->account_id : NULL;
-   //          $statement->type = 'LOAN FEES';
-   //          $statement->detail = 'Charge - ' . $fee->name;
-   //          if ($fee->rate_type === 'fixed') {
-   //              $statement->amount = $fee->amount;
-   //          } elseif ($fee->rate_type === 'percent') {
-   //              $statement->amount = $fee->rate_value * $request->principal_amount;
-   //          } elseif ($fee->rate_type === 'range') {
-   //              $feeRanges = FeeRange::where('fee_id', $fee->id)->get();
-   //              foreach ($feeRanges as $range) {
-   //              if ($request->principal_amount >= $range->min_amount && $request->principal_amount <= $range->max_amount) {
-   //                  $statement->amount = $range->amount;
-   //                  break;
-   //              }
-   //              }
-   //          }
-   //          $statement->status = 0;
-   //          $statement->save();
-
-   //          if ($request->payment_mode == 'savings') {
-   //              $memberaccount = MemberAccount::where('id', $request->account_id)->first();
-   //              $memberaccount->available_balance -= $request->fees_total;
-   //              $memberaccount->save();
-   //          }
-
-   //          $charge = new LoanCharge();
-   //          $charge->loan_id = $loan->id;
-   //          $charge->account_id   = ($request->payment_mode == 'savings') ? $request->account_id : NULL;
-   //          $charge->type = 'LOAN FEES';
-   //          $charge->detail = 'Charge - ' . $fee->name;
-   //          if ($fee->rate_type === 'fixed') {
-   //              $charge->amount = $fee->amount;
-   //          } elseif ($fee->rate_type === 'percent') {
-   //              $charge->amount = $fee->rate_value * $request->principal_amount;
-   //          } elseif ($fee->rate_type === 'range') {
-   //              $feeRanges = FeeRange::where('fee_id', $fee->id)->get();
-   //              foreach ($feeRanges as $range) {
-   //              if ($request->principal_amount >= $range->min_amount && $request->principal_amount <= $range->max_amount) {
-   //                  $charge->amount = $range->amount;
-   //                  break;
-   //              }
-   //              }
-   //          }
-   //          $charge->status = 0;
-   //          $charge->save();
-   //      }
-   //   }
-
-   //    $notify[] = ['success', 'Loan added Successfully!'];
-   //    session()->flash('notify', $notify);
-
-   //    return response()->json([
-   //      'status' => 200,
-   //      'url' => route('webmaster.loan.dashboard', $loan->loan_no)
-   //    ]);
-   // }
-
    public function loanExists(Request $request)
    {
-      $loan = Loan::where('member_id', $request->member)->first();
-      if ($loan) {
-         $status = true;
-      } else {
-         $status = false;
-      }
+      $request->validate([
+         'member' => 'required|exists:members,id',
+      ]);
+
+      $status = Loan::where('member_id', $request->member)
+                     ->where('balance_amount', '>', 0)
+                     ->exists();
+
       return response()->json(['status' => $status]);
    }
+
    public function loanStore(Request $request)
    {
       
@@ -1332,50 +1180,6 @@ class LoanController extends Controller
       return redirect()->back()->with('success', 'Loan Application deleted successfully.');
    }
 
-   // function createMemberLoanInCOA($accName, $accSubTypeId, $openBalance = 0)
-   // {
-
-   //    $business_id = request()->attributes->get('business_id');
-   //    $user_id = (request()->attributes->get('user'))->id;
-   //    try {
-   //       DB::beginTransaction();
-
-   //       $account_type = AccountingAccountType::find($accSubTypeId);
-
-
-   //       $dataUserAcc['name'] = $accName;
-   //       $dataUserAcc['account_primary_type'] = $account_type->account_primary_type;
-   //       $dataUserAcc['account_sub_type_id'] = $accSubTypeId;
-   //       $dataUserAcc['created_by'] = $user_id;
-   //       $dataUserAcc['business_id'] = $business_id;
-   //       $dataUserAcc['status'] = 'active';
-
-   //       $account = AccountingAccount::create($dataUserAcc);
-
-   //       if ($account_type->show_balance == 1 && ! empty($openBalance)) {
-   //          //Opening balance
-   //          $data = [
-   //             'amount' => $openBalance,
-   //             'accounting_account_id' => $account->id,
-   //             'created_by' => auth()->user()->id,
-   //             'operation_date' => \Carbon\Carbon::today()->format('Y-m-d'),
-   //          ];
-   //          //Opening balance
-   //          $data['type'] = in_array($account_type->account_primary_type, ['asset', 'expenses']) ? 'debit' : 'credit';
-   //          $data['sub_type'] = 'opening_balance';
-   //          AccountingAccountsTransaction::createTransaction($data);
-   //       }
-
-   //       DB::commit();
-
-   //       return true;
-   //    } catch (\Exception $e) {
-   //       DB::rollBack();
-
-   //       Log::emergency('File:' . $e->getFile() . 'Line:' . $e->getLine() . 'Message:' . $e->getMessage());
-   //       return false;
-   //    }
-   // }
    function createMemberLoanInCOA($accName, $accSubTypeId, $openBalance = 0)
    {
       $business_id = request()->attributes->get('business_id');
@@ -1594,7 +1398,8 @@ class LoanController extends Controller
       $roles = Role::all();
       $staffs = StaffMember::all();
       $officers = LoanOfficer::where('loan_id', $loan->id)->get();
-      return view('webmaster.loans.dashboard', compact('page_title', 'loan', 'members', 'collaterals', 'guarantors', 'repayments', 'collateral_items', 'documents', 'loancharges', 'staffs', 'officers', 'roles'));
+      return view('webmaster.loans.dashboard', compact('page_title', 'loan', 'members', 'collaterals', 'guarantors', 'repayments', 
+      'collateral_items', 'documents', 'loancharges', 'staffs', 'officers', 'roles','per_fees'));
    }
 
    /**

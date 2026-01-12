@@ -151,7 +151,7 @@ class LoanPaymentController extends Controller
 
       // insertAccountTransaction($request->account_id, 'CREDIT', $amount, $request->description);
 
-      $notify[] = ['success', 'Loan Payments added successfully!'];
+      $notify[] = ['success', 'Loan Payment added successfully!'];
       session()->flash('notify', $notify);
 
       return response()->json([
@@ -344,6 +344,130 @@ class LoanPaymentController extends Controller
          ], 500);
       }
    }
+   /**
+    * Load loan for editing purposes
+    *
+    * @param LoanRepaymentSchedule $repayment
+    * @return void
+    */
+   public function loanPaymentEdit($repayment){
+      $repayment = LoanRepaymentSchedule::with(['member','loan'])->find((int)$repayment);
+      // return response()->json($repayment);
+      return view('webmaster.loans.repayment_edit',compact('repayment'));
+   }
+   public function loanPaymentUpdate(Request $request, $schedule_id)
+   {
+      $validatedData = $request->validate([
+         'proof_of_payment' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,pdf|max:2048',
+         'amount'           => 'required|numeric|min:0',
+         'payment_date'     => 'required|date',
+         'payment_type'     => 'required|string',
+         'payment_mode'     => 'required|string',
+      ]);
+
+      DB::beginTransaction();
+
+      try {
+         $schedule = LoanRepaymentSchedule::findOrFail($schedule_id);
+         $loan     = Loan::findOrFail($schedule->loan_id);
+
+         $memberLoanAccName = $loan->loan_no;
+         $loanRepaymentAcc = $this->getLoanRepaymentAccount($schedule->amount_paid,$schedule->payment_date,$schedule->loan_id);
+
+         /** -----------------------------
+            * 1. HANDLE FILE (OPTIONAL)
+            * ----------------------------- */
+         if ($request->hasFile('proof_of_payment')) {
+               $file = $request->file('proof_of_payment');
+               $fileName = 'payment_proof_' . uniqid() . '.' . $file->getClientOriginalExtension();
+               $filePath = 'assets/uploads/loans/' . $fileName;
+               $file->move(public_path('assets/uploads/loans'), $fileName);
+               $schedule->proof_of_payment = $filePath;
+         }
+
+         /** -----------------------------
+            * 2. REVERSE OLD PAYMENT
+            * ----------------------------- */
+         if ($schedule->amount_paid > 0) {
+
+               // Reverse accounting entries
+               $this->reverseLoanRepayment(
+                  $schedule->amount_paid,
+                  $memberLoanAccName,
+                  $loanRepaymentAcc,
+                  $loan,
+                  $schedule->payment_date
+               );
+
+               // Reverse loan balances
+               $loan->repaid_amount     -= $schedule->amount_paid;
+               $loan->repayment_amount += $schedule->amount_paid;
+         }
+
+         /** -----------------------------
+            * 3. APPLY NEW PAYMENT (LEDGER)
+            * ----------------------------- */
+         $this->loanRepaymentStore(
+               $validatedData['amount'],
+               $memberLoanAccName,
+               $loanRepaymentAcc,
+               $loan,
+               $validatedData['payment_date']
+         );
+
+         /** -----------------------------
+            * 4. UPDATE SCHEDULE
+            * ----------------------------- */
+         $schedule->amount_paid     = $validatedData['amount'];
+         $schedule->payment_status  = $validatedData['payment_type'];
+         $schedule->payment_date    = $validatedData['payment_date'];
+         $schedule->payment_mode    = $validatedData['payment_mode'];
+         $schedule->balance_amount  = $schedule->amount_due - $validatedData['amount'];
+         $schedule->is_verified_payment = true;
+         $schedule->verified_by     = webmaster()->id;
+         $schedule->save();
+
+         /** -----------------------------
+            * 5. UPDATE LOAN
+            * ----------------------------- */
+         $loan->repaid_amount     += $validatedData['amount'];
+         $loan->repayment_amount -= $validatedData['amount'];
+         $loan->balance_amount    = $loan->repayment_amount;
+         $loan->last_payment_date = $schedule->due_date;
+
+         // ✅ Auto-clear loan if overpaid or fully paid
+         if ($loan->repayment_amount <= 0) {
+               $loan->payment_status = 'cleared';
+               $loan->pstatus = 2;
+         } else {
+               $loan->payment_status = 'in_progress';
+               $loan->pstatus = 1;
+         }
+
+         $loan->save();
+
+         DB::commit();
+
+         return response()->json([
+               'success' => true,
+               'message' => 'Loan payment updated successfully.',
+         ]);
+
+      } catch (\Exception $e) {
+         DB::rollBack();
+
+         Log::error("Loan payment update failed: {$e->getMessage()}", [
+               'schedule_id' => $schedule_id,
+               'time' => now(),
+         ]);
+
+         return response()->json([
+               'success' => false,
+               'message' => 'Failed to update loan payment.',
+         ], 500);
+      }
+   }
+
 
    public function printReceipt(Request $request){
        $dueDate = Carbon::parse($request->date_due)->format('Y-m-d');
@@ -431,70 +555,6 @@ class LoanPaymentController extends Controller
       return $nextSchedule ? $nextSchedule->due_date : null;
    }
 
-   // public function loanRepayment($loanAmount,$memberloanAcc,$loanRepaymentAcc)
-   // {
-   //    $business_id = request()->attributes->get('business_id');
-   //    $accountingUtil = new AccountingUtil();
-   //    $util = new Util();
-   //    try {
-   //       DB::beginTransaction();
-
-   //       $user_id = webmaster()->id;
-   //       $date = Carbon::now()->format('Y-m-d H:i:s');
-   //       $accounting_settings = $accountingUtil->getAccountingSettings($business_id);
-   //       $ref_no = '';
-   //       $ref_count = $util->setAndGetReferenceCount('accounting_transfer');
-
-   //       if (empty($ref_no)) {
-   //          $prefix = ! empty($accounting_settings['transfer_prefix']) ?
-   //             $accounting_settings['transfer_prefix'] : '';
-
-   //          // Generate reference number
-   //          $ref_no = $util->generateReferenceNumber('accounting_transfer', $ref_count, $business_id, $prefix);
-   //       }
-
-   //       $acc_trans_mapping = new AccountingAccTransMapping();
-   //       $acc_trans_mapping->business_id = $business_id;
-   //       $acc_trans_mapping->ref_no = $ref_no;
-   //       $acc_trans_mapping->note = 'loan repayment';
-   //       $acc_trans_mapping->type = 'transfer';
-   //       $acc_trans_mapping->created_by = $user_id;
-   //       $acc_trans_mapping->operation_date = $date;
-   //       $acc_trans_mapping->save();
-
-   //      $debit_data = [
-   //          'acc_trans_mapping_id' => $acc_trans_mapping->id,
-   //          'amount' => ($util->num_uf($amount)),
-   //          'type' => 'debit',
-   //          'sub_type' => 'transfer',
-   //          'accounting_account_id' => $from_account,
-   //          'created_by' => $user_id,
-   //          'operation_date' => $date,
-   //       ];
-
-   //       $to_transaction_data =$debit_data;
-   //       $to_transaction_data['accounting_account_id'] = $to_account;
-   //       $to_transaction_data['amount'] = $util->num_uf($amount);
-   //       $to_transaction_data['type'] = 'credit';
-
-   //       AccountingAccountsTransaction::create($from_transaction_data);
-   //       AccountingAccountsTransaction::create($to_transaction_data);
-
-   //       DB::commit();
-
-   //       return true;
-   //    } catch (\Exception $e) {
-   //       DB::rollBack();
-   //       \Log::emergency('File:' . $e->getFile() . ' Line:' . $e->getLine() . ' Message:' . $e->getMessage());
-
-   //       return response()->json([
-   //          'success' => 0,
-   //          'code' => 500,
-   //          'msg' => 'Something went wrong: ' . $e->getMessage(),
-   //       ], 500);
-   //    }
-   // }
-
    public function loanRepaymentStore($loanAmount, string $memberLoanAcc, int $loanRepaymentAcc, $loan, $paymentDate = null)
    {
       $accountingUtil = new AccountingUtil();
@@ -540,7 +600,80 @@ class LoanPaymentController extends Controller
          ]);
       }
    }
+   public function reverseLoanRepayment(
+    float $amount,
+    string $memberLoanAcc,
+    int $loanRepaymentAcc,
+    $loan,
+    $paymentDate = null
+   ) {
+      $accountingUtil = new AccountingUtil();
 
+      try {
+         $memberLoanAccId = AccountingAccount::where('name', $memberLoanAcc)->value('id');
+
+         if (! $memberLoanAccId) {
+               throw new \Exception("Loan account not found: {$memberLoanAcc}");
+         }
+
+         // Use original payment date if available, fallback to today
+         $operationDate = !empty($paymentDate)
+               ? Carbon::parse($paymentDate)->format('Y-m-d')
+               : now()->format('Y-m-d');
+
+         /** -----------------------------
+            * 1. DEBIT Loan Account (undo credit)
+            * ----------------------------- */
+         AccountingAccountsTransaction::create([
+               'amount'                  => $accountingUtil->num_uf($amount),
+               'accounting_account_id'   => $memberLoanAccId,
+               'created_by'              => auth()->user()->id,
+               'operation_date'          => $operationDate,
+               'type'                    => 'debit',
+               'loan_id'                 => $loan->id,
+               'sub_type'                => 'loan_payment_reversal',
+               'note'                    => "Reversal of loan repayment for {$loan->loan_no}",
+         ]);
+
+         /** -----------------------------
+            * 2. CREDIT Repayment Account (undo debit)
+            * ----------------------------- */
+         AccountingAccountsTransaction::create([
+               'amount'                  => $accountingUtil->num_uf($amount),
+               'accounting_account_id'   => $loanRepaymentAcc,
+               'created_by'              => auth()->user()->id,
+               'operation_date'          => $operationDate,
+               'type'                    => 'credit',
+               'loan_id'                 => $loan->id,
+               'sub_type'                => 'loan_payment_reversal',
+               'note'                    => "Reversal of loan repayment received for {$loan->loan_no}",
+         ]);
+
+      } catch (\Exception $e) {
+         Log::error("Error reversing loan repayment: {$e->getMessage()}", [
+               'loan_id' => $loan->id ?? null,
+               'time'    => now(),
+         ]);
+
+         throw $e;
+      }
+   }
+
+   public function getLoanRepaymentAccount($amount, $payment_date, $loan_id)
+   {
+      $operation_date = Carbon::parse($payment_date)->format('Y-m-d');
+
+      $transaction = AccountingAccountsTransaction::where('loan_id', $loan_id)
+         ->where('amount', $amount)
+         ->where('operation_date', $operation_date)
+         ->where('type', 'debit')
+         ->where('sub_type', 'loan_payment')
+         ->orderByDesc('id')
+         ->first();
+      return $transaction?->accounting_account_id;
+   }
+
+   
 
    public function loanRepaymentIndex(Request $request)
    {

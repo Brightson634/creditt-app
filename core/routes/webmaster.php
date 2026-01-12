@@ -348,8 +348,8 @@ Route::prefix('webmaster')->name('webmaster.')->group(function () {
     Route::get('loanpayments',       [LoanPaymentController::class, 'loanpayments'])->name('loanpayments');
     Route::get('loanpayment/create',   [LoanPaymentController::class, 'loanpaymentCreate'])->name('loanpayment.create');
     Route::get('loanpayment/store',   [LoanPaymentController::class, 'loanpaymentStore'])->name('loanpayment.store');
-    Route::get('loanpayment/edit/{id}',       [LoanPaymentController::class, 'loanpaymentEdit'])->name('loanpayment.edit');
-    Route::post('loanpayment/update',       [LoanPaymentController::class, 'loanpaymentUpdate'])->name('loanpayment.update');
+    Route::get('loanpayment/edit/{srepayment}',       [LoanPaymentController::class, 'loanpaymentEdit'])->name('loanpayment.edit');
+    Route::put('loanpayment/update/{schedule_id}',       [LoanPaymentController::class, 'loanpaymentUpdate'])->name('loanpayment.update');
     Route::get('/loanpayment/member/{id}', [LoanPaymentController::class, 'loanMember'])->name('loan.member');
     Route::get('/loanpayment/receipt/{id}', [LoanPaymentController::class, 'loanPaymentReceiptDownload'])->name('loan.receipt');
     Route::post('/loanpayment/info', [LoanPaymentController::class, 'loanPaymentInfo'])->name('loanpayment.info');
